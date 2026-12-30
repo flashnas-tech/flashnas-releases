@@ -18,13 +18,11 @@ O FlashNAS transforma o computador da sua casa em um NAS. Pelo iPhone ou celular
 
 No GitHub Releases, escolha o arquivo compatível com seu sistema operacional e com a arquitetura do processador. Após o download, compare a soma de verificação SHA-256 do arquivo com o valor indicado no manifesto da mesma versão. Se os valores forem diferentes, não instale o arquivo.
 
-### Versões anteriores · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
-
-- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
-  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
-
-- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
-  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+| Plataforma | Arquivos de instalação · 5.0.7 |
+| --- | --- |
+| macOS · Apple silicon | `FlashNAS-5.0.7-macos-arm64.dmg` |
+| Windows · x64 | `FlashNAS-5.0.7-windows-x64.exe` |
+| Debian 13 · ARM64 | `FlashNAS-5.0.7-debian13-arm64.run` + `install-5.0.7-16.sh` |
 
 Nos comandos abaixo, substitua `FILE` pelo nome do arquivo baixado.
 
@@ -39,6 +37,25 @@ sha256sum "FILE"
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ```
+
+**Debian 13 · ARM64**
+
+```bash
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+<details>
+<summary>Versões anteriores · 2026-12-28</summary>
+
+### Versões anteriores · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
+
+- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
+  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
+
+- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
+  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

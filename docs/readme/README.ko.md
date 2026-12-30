@@ -18,13 +18,11 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 GitHub Releases에서 운영 체제와 프로세서 아키텍처에 맞는 파일을 선택하세요. 다운로드한 파일의 SHA-256 해시값을 같은 릴리스의 매니페스트에 기재된 값과 비교하세요. 값이 다르면 설치하지 마세요.
 
-### 이전 릴리스 · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
-
-- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
-  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
-
-- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
-  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+| 플랫폼 | 설치 파일 · 5.0.7 |
+| --- | --- |
+| macOS · Apple silicon | `FlashNAS-5.0.7-macos-arm64.dmg` |
+| Windows · x64 | `FlashNAS-5.0.7-windows-x64.exe` |
+| Debian 13 · ARM64 | `FlashNAS-5.0.7-debian13-arm64.run` + `install-5.0.7-16.sh` |
 
 아래 명령에서 `FILE`을 다운로드한 파일 이름으로 바꾸세요.
 
@@ -39,6 +37,25 @@ sha256sum "FILE"
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ```
+
+**Debian 13 · ARM64**
+
+```bash
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+<details>
+<summary>이전 릴리스 · 2026-12-28</summary>
+
+### 이전 릴리스 · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
+
+- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
+  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
+
+- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
+  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

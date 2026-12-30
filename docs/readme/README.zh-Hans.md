@@ -18,13 +18,11 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 在 GitHub Releases 中选择与操作系统和处理器架构匹配的附件。下载后，将文件的 SHA-256 校验值与同一版本清单中的值比对。若不一致，请勿安装。
 
-### 历史发行记录 · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
-
-- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
-  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
-
-- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
-  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+| 平台 | 安装文件 · 5.0.7 |
+| --- | --- |
+| macOS · Apple silicon | `FlashNAS-5.0.7-macos-arm64.dmg` |
+| Windows · x64 | `FlashNAS-5.0.7-windows-x64.exe` |
+| Debian 13 · ARM64 | `FlashNAS-5.0.7-debian13-arm64.run` + `install-5.0.7-16.sh` |
 
 将下列命令中的 `FILE` 替换为下载的文件名。
 
@@ -39,6 +37,25 @@ sha256sum "FILE"
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ```
+
+**Debian 13 · ARM64**
+
+```bash
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+<details>
+<summary>历史发行记录 · 2026-12-28</summary>
+
+### 历史发行记录 · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
+
+- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
+  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
+
+- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
+  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

@@ -49,8 +49,6 @@ El código fuente de la aplicación móvil se distribuye bajo la licencia AGPL-3
 
 Los paquetes de instalación oficiales para móviles y las compilaciones locales utilizan el mismo código fuente completo del cliente. Para compilar una versión concreta, selecciona la etiqueta correspondiente con git checkout y sigue las instrucciones que contiene.
 
-**Autorización de solicitudes en la nube** Las compilaciones oficiales incorporan datos de autorización específicos de cada versión. La aplicación los utiliza para enviar solicitudes protegidas a la nube, como el envío de comentarios desde el teléfono. Puedes compilar la aplicación sin esos datos. Al conectarte a tu propio NAS, las funciones del cliente y las reglas de permisos de las cuentas son las mismas que en la versión oficial.
-
 **Firma de la aplicación** El repositorio no contiene las claves ni los certificados de firma de las versiones oficiales. Firma la aplicación con tus propias credenciales antes de instalarla. En Android, actualizar una instalación existente requiere una firma compatible. En iOS, la instalación en un dispositivo físico también requiere un perfil de aprovisionamiento adecuado.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)

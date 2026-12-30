@@ -49,8 +49,6 @@ Mobilappens källkod omfattas av licensen AGPL-3.0-only. Värdprogramvaran har e
 
 De officiella installationspaketen för mobilapparna och lokala byggen använder samma fullständiga källkod för klienten. För att bygga en viss version checkar du ut motsvarande tagg och följer anvisningarna som ingår där.
 
-**Auktorisering av molnanrop** Officiella byggen innehåller auktoriseringsuppgifter för den aktuella versionen. Appen använder dem för skyddade molnanrop, till exempel när du skickar återkoppling från telefonen. Du kan bygga appen själv utan dessa uppgifter. När du ansluter till din egen NAS är klientfunktionerna och reglerna för kontobehörigheter desamma som i den officiella versionen.
-
 **Signering av appen** Kodförrådet innehåller varken signeringsnycklar eller certifikat för de officiella utgåvorna. Signera appen med dina egna signeringsuppgifter innan du installerar den. På Android krävs en kompatibel signatur för att uppdatera en befintlig installation. För installation på en fysisk iOS-enhet krävs även en matchande provisioneringsprofil.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)

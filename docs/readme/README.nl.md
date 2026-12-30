@@ -49,8 +49,6 @@ De broncode van de mobiele app valt onder AGPL-3.0-only. Voor de hostsoftware ge
 
 De officiële mobiele installatiepakketten en lokale builds gebruiken dezelfde volledige broncode van de client. Wil je een specifieke release bouwen, check dan de bijbehorende tag uit en volg de instructies die daarin staan.
 
-**Autorisatie voor cloudverzoeken** Officiële builds bevatten autorisatiegegevens die bij de betreffende versie horen. De app gebruikt deze gegevens voor beveiligde cloudverzoeken, bijvoorbeeld wanneer je feedback verstuurt vanaf je telefoon. Je kunt de app zelf bouwen zonder deze gegevens. Als je verbinding maakt met je eigen NAS, zijn de clientfuncties en de regels voor accountrechten hetzelfde als in de officiële versie.
-
 **De app ondertekenen** De repository bevat geen ondertekeningssleutels of certificaten van de officiële releases. Onderteken de app voor installatie met je eigen ondertekeningsgegevens. Op Android is voor het bijwerken van een bestaande installatie een compatibele handtekening vereist. Voor installatie op een fysiek iOS-apparaat heb je ook een bijbehorend provisioningprofiel nodig.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)

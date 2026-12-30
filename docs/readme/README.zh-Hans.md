@@ -49,8 +49,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 
 官方移动端安装包和本地构建使用同一份完整的客户端源码。要构建某个发行版本，请检出该版对应的标签并按标签内的说明操作。
 
-**云端授权** 官方构建会注入与版本匹配的授权材料（build material），用于提交手机反馈等受保护的云端请求。开发者无需这些材料就能编译完整客户端。连接自己的 NAS 时，本地功能和账号权限规则与官方版相同。
-
 **应用签名** 仓库不含官方发行签名密钥或证书。自行安装时请使用自己的签名。Android 覆盖升级需要兼容的签名，iOS 真机安装还需要匹配的描述文件。
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)

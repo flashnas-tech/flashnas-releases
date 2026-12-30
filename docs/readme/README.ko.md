@@ -49,8 +49,6 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 
 공식 모바일 설치 패키지와 로컬 빌드는 동일한 클라이언트 소스 코드 전체를 사용합니다. 특정 릴리스를 빌드하려면 해당 태그를 체크아웃한 뒤 태그에 포함된 안내를 따르세요.
 
-**클라우드 요청 권한** 공식 빌드에는 해당 버전에 맞는 권한 부여 자료가 포함됩니다. 앱은 휴대폰에서 피드백을 제출하는 등 보호된 클라우드 요청을 보낼 때 이 자료를 사용합니다. 직접 빌드할 때는 이 자료가 필요하지 않습니다. 자신의 NAS에 연결하면 공식 버전과 동일한 클라이언트 기능과 계정 권한 규칙이 적용됩니다.
-
 **앱 서명** 저장소에는 공식 릴리스의 서명 키나 인증서가 포함되어 있지 않습니다. 본인의 서명 자격 증명으로 앱에 서명한 후 설치하세요. Android에서 기존 앱을 업데이트하려면 호환되는 서명이 필요합니다. iOS 실기기에 설치하려면 일치하는 프로비저닝 프로파일도 필요합니다.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)

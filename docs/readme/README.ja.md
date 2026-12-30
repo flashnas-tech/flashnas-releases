@@ -1,6 +1,6 @@
 # FlashNAS Releases
 
-FlashNAS を使えば、自宅のパソコンが NAS になります。iPhone や Android スマートフォンでアルバムを選ぶと、写真や動画がパソコンの指定したフォルダにバックアップされます。元のファイルはファイルマネージャーで直接開けます。
+FlashNAS を使えば、自宅のパソコンが NAS になります。iPhone や Android スマートフォンでファイルの管理、アルバムの閲覧、音楽や動画の再生、写真や動画のバックアップができ、ネットワーク共有、同期、カメラも管理できます。ファイルはパソコンの指定したフォルダに保存されます。
 
 <a name="install"></a>
 
@@ -46,6 +46,12 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ## モバイル版のソースコードとライセンス
 
 モバイル版のソースコードには AGPL-3.0-only が適用されます。ホストソフトウェアには別のライセンスが適用されます。
+
+公式モバイル版の配布パッケージとローカルビルドは、どちらも同じクライアントのソースコード一式を使用します。特定のリリースをビルドするには、対応するタグをチェックアウトし、そのタグに含まれる手順に従ってください。
+
+**クラウド認可** 公式ビルドには、リリースに対応する認可情報が組み込まれます。アプリはこの情報を、スマートフォンからのフィードバック送信など、保護されたクラウドリクエストに使用します。ご自身でビルドする際に、この情報は不要です。ご自身の NAS に接続するときのクライアント機能とアカウント権限のルールは公式版と同じです。
+
+**アプリの署名** リポジトリには公式リリースの署名鍵や証明書は含まれていません。ご自身の署名資格情報でアプリに署名してからインストールしてください。Android で上書き更新するには互換性のある署名が必要です。iOS の実機にインストールするには、対応するプロビジョニングプロファイルも必要です。
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 

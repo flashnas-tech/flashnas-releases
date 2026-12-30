@@ -1,6 +1,6 @@
 # FlashNAS Releases
 
-FlashNAS 把家裡的電腦變成 NAS。在 iPhone 或 Android 手機上選擇相簿，照片和影片就會備份到你指定的電腦資料夾。你可以直接用檔案管理員開啟原始檔。
+FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機管理檔案、瀏覽相簿、播放影音、備份照片和影片，也能管理網路共享、同步和攝影機。檔案會存在你指定的電腦資料夾中。
 
 <a name="install"></a>
 
@@ -46,6 +46,12 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ## 行動裝置端原始碼與授權
 
 行動裝置端原始碼採用 AGPL-3.0-only 授權，主機軟體另行授權。
+
+官方行動版安裝套件與本機建置均使用同一份完整的用戶端原始碼。若要建置特定發行版本，請簽出對應的標籤，並依照該標籤中的說明操作。
+
+**雲端授權** 官方版本在建置時會加入與該版本相符的授權資料，供應用程式發送受保護的雲端請求，例如從手機提交意見回饋。自行建置無需這些資料。連線至自己的 NAS 時，用戶端功能與帳號權限規則均與官方版本相同。
+
+**應用程式簽署** 儲存庫未包含官方發行版的簽署金鑰或憑證。請使用自己的簽署憑證簽署應用程式後再安裝。Android 就地更新需要相容的簽章，在 iOS 實體裝置上安裝還需要相符的佈建描述檔。
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 

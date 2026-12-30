@@ -1,6 +1,6 @@
 # FlashNAS Releases
 
-FlashNAS turns a computer at home into a NAS. Pick albums on your iPhone or Android phone and a folder on your computer. FlashNAS backs up the photos and videos there, so you can open the originals in Finder or File Explorer.
+FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone to browse files and albums, stream music and video, and back up photos to a folder you choose. You can also manage network shares, sync folders and view cameras.
 
 <a name="install"></a>
 
@@ -46,6 +46,12 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ## Mobile source code and licensing
 
 The mobile source code is licensed under AGPL-3.0-only. The host software is licensed separately.
+
+Official mobile packages and local builds use the same complete client source code. To build a specific release, check out its tag and follow the instructions included there.
+
+**Cloud authorization** The official build pipeline supplies version-specific build material for protected cloud requests such as sending feedback. You can build the full client without it. When you connect to your own NAS, you get the same local features and account permissions as in the official app.
+
+**App signing** Official signing keys and certificates are not included. Use your own signing identity for installation. Android requires a compatible signature to update an existing installation. Installing on an iOS device also requires a matching provisioning profile.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 

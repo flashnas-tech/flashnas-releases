@@ -1,6 +1,6 @@
 # FlashNAS Releases
 
-FlashNAS macht deinen Computer zu Hause zum NAS. Wähle Alben auf deinem iPhone oder Android-Smartphone aus. Die Fotos und Videos werden in einem Ordner deiner Wahl auf deinem Computer gesichert. Die Originale kannst du direkt im Dateimanager öffnen.
+FlashNAS macht deinen Computer zu Hause zum NAS. Auf deinem iPhone oder Android-Smartphone kannst du Dateien verwalten, Alben durchsehen, Musik und Videos abspielen, Fotos und Videos sichern sowie Netzwerkfreigaben, Synchronisierung und Kameras verwalten. Deine Dateien liegen in einem Ordner deiner Wahl auf dem Computer.
 
 <a name="install"></a>
 
@@ -46,6 +46,12 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ## Quellcode und Lizenz der mobilen App
 
 Der Quellcode der mobilen App steht unter AGPL-3.0-only. Für die Hostsoftware gilt eine separate Lizenz.
+
+Die offiziellen Installationspakete der mobilen Apps und lokale Builds verwenden denselben vollständigen Client-Quellcode. Um eine bestimmte Version zu bauen, checke das zugehörige Tag aus und folge der dort enthaltenen Anleitung.
+
+**Autorisierung für Cloud-Anfragen** Offizielle Builds enthalten versionsspezifische Autorisierungsdaten. Die App verwendet sie für geschützte Cloud-Anfragen, etwa beim Senden von Feedback über das Smartphone. Für eigene Builds benötigen Sie diese Daten nicht. Bei der Verbindung mit Ihrem eigenen NAS stehen dieselben Clientfunktionen zur Verfügung und es gelten dieselben Kontoberechtigungen wie in der offiziellen Version.
+
+**App-Signierung** Das Repository enthält weder die Signaturschlüssel noch die Zertifikate der offiziellen Releases. Signieren Sie die App vor der Installation mit Ihren eigenen Anmeldedaten für die Codesignatur. Unter Android erfordert die Aktualisierung einer vorhandenen Installation eine kompatible Signatur. Für die Installation auf einem physischen iOS-Gerät benötigen Sie zusätzlich ein passendes Provisioning-Profil.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 

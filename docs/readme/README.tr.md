@@ -1,6 +1,6 @@
 # FlashNAS Releases
 
-FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya Android telefonunuzda albümleri seçtiğinizde fotoğraf ve videolarınız bilgisayarınızda belirlediğiniz klasöre yedeklenir. Özgün dosyaları doğrudan dosya yöneticisinde açabilirsiniz.
+FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya Android telefonunuzdan dosyaları yönetebilir, albümlere göz atabilir, müzik ve video oynatabilir, fotoğraf ve videoları yedekleyebilirsiniz. Ağ paylaşımlarını, eşitlemeyi ve kameraları da yönetebilirsiniz. Dosyalar bilgisayarınızda seçtiğiniz klasöre kaydedilir.
 
 <a name="install"></a>
 
@@ -46,6 +46,12 @@ Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
 ## Mobil uygulamanın kaynak kodu ve lisansı
 
 Mobil uygulamanın kaynak kodu AGPL-3.0-only lisansıyla sunulur. Ana makine yazılımı ayrı olarak lisanslanır.
+
+Resmî mobil kurulum paketleri ve yerel derlemeler, istemcinin aynı eksiksiz kaynak kodunu kullanır. Belirli bir sürümü derlemek için ilgili etikete geçin ve etiketteki yönergeleri izleyin.
+
+**Bulut isteklerinin yetkilendirilmesi** Resmî derlemeler, ilgili sürüme özgü yetkilendirme bilgilerini içerir. Uygulama bu bilgileri, telefondan geri bildirim gönderme gibi korumalı bulut istekleri için kullanır. Uygulamayı kendiniz derlerken bu bilgilere ihtiyacınız yoktur. Kendi NAS cihazınıza bağlandığınızda istemci özellikleri ve hesap izin kuralları resmî sürümle aynıdır.
+
+**Uygulama imzalama** Depoda resmî sürümlerin imza anahtarları veya sertifikaları bulunmaz. Uygulamayı yüklemeden önce kendi imzalama bilgilerinizle imzalayın. Android’de yüklü uygulamayı güncellemek için uyumlu bir imza gerekir. Fiziksel bir iOS cihazına yükleme yapmak için ayrıca eşleşen bir provizyon profili gerekir.
 
 [Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 

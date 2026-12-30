@@ -20,9 +20,8 @@ En GitHub Releases, elige el archivo que corresponda a tu sistema operativo y a 
 
 | Plataforma | Archivos de instalación · 5.0.7 |
 | --- | --- |
-| macOS · Apple silicon | `FlashNAS-5.0.7-macos-arm64.dmg` |
-| Windows · x64 | `FlashNAS-5.0.7-windows-x64.exe` |
-| Debian 13 · ARM64 | `FlashNAS-5.0.7-debian13-arm64.run` + `install-5.0.7-16.sh` |
+| Windows · x64 | [`FlashNAS-5.0.7-windows-x64.exe`](https://download.flashnas.tech/releases/FlashNAS-5.0.7-windows-x64.exe) |
+| Debian 13 · ARM64 | [`FlashNAS-5.0.7-debian13-arm64.run`](https://download.flashnas.tech/releases/FlashNAS-5.0.7-debian13-arm64.run) + [`install-5.0.7-16.sh`](https://download.flashnas.tech/releases/install-5.0.7-16.sh) |
 
 En los siguientes comandos, sustituye `FILE` por el nombre del archivo descargado.
 

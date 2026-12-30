@@ -20,9 +20,8 @@ GitHub Releases에서 운영 체제와 프로세서 아키텍처에 맞는 파�
 
 | 플랫폼 | 설치 파일 · 5.0.7 |
 | --- | --- |
-| macOS · Apple silicon | `FlashNAS-5.0.7-macos-arm64.dmg` |
-| Windows · x64 | `FlashNAS-5.0.7-windows-x64.exe` |
-| Debian 13 · ARM64 | `FlashNAS-5.0.7-debian13-arm64.run` + `install-5.0.7-16.sh` |
+| Windows · x64 | [`FlashNAS-5.0.7-windows-x64.exe`](https://download.flashnas.tech/releases/FlashNAS-5.0.7-windows-x64.exe) |
+| Debian 13 · ARM64 | [`FlashNAS-5.0.7-debian13-arm64.run`](https://download.flashnas.tech/releases/FlashNAS-5.0.7-debian13-arm64.run) + [`install-5.0.7-16.sh`](https://download.flashnas.tech/releases/install-5.0.7-16.sh) |
 
 아래 명령에서 `FILE`을 다운로드한 파일 이름으로 바꾸세요.
 

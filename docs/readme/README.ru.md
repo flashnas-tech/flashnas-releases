@@ -1,269 +1,52 @@
-<p align="center"><a href="https://flashnas.tech/ru/#overview"><img src="https://flashnas.tech/media/product/banner.png" alt="FlashNAS — Small on purpose. Fast by design." width="100%"></a></p>
+# FlashNAS Releases
 
-<p align="center"><a href="https://flashnas.tech/ru/#overview">▶ Посмотреть обзор FlashNAS (1:30)</a></p>
-
-<h1 align="center">FlashNAS Releases</h1>
-
-FlashNAS — программа для домашнего сетевого хранилища. Установите её на компьютер и выберите папку на диске. Теперь вся семья сможет сохранять туда фото и видео с iPhone и устройств Android по домашней сети Wi-Fi. Покупать отдельный NAS и регистрироваться в облаке не нужно.
-
-<p align="center"><strong><a href="https://github.com/flashnas-tech/flashnas-releases/releases">Releases</a></strong> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/#walkthrough">Иллюстрированные инструкции</a> &nbsp;·&nbsp; <a href="#development">Быстрая сборка</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/">Сайт</a> &nbsp;·&nbsp; <a href="https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE">Mobile · AGPLv3</a> &nbsp;·&nbsp; <a href="https://github.com/flashnas-tech/flashnas-mobile/blob/main/THIRD-PARTY.md">Сторонние компоненты</a></p>
-
-<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Русский</strong> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
-
-> **[Сборка FlashNAS из исходного кода](https://github.com/flashnas-tech/flashnas-mobile/blob/main/client/README.md)**
->
-> FlashNAS Mobile · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE) · [Коммерческая лицензия](https://github.com/flashnas-tech/flashnas-mobile/blob/main/COMMERCIAL.md)
-
-<p align="center"><a href="#first-photo">Первое фото на диске</a> · <a href="#features">Возможности</a> · <a href="#install">Установка и обновления</a> · <a href="#map">Карта репозитория</a> · <a href="#community">Сообщество и обратная связь</a></p>
-
-<a name="first-photo"></a>
-
-## Где найти первое фото?
-
-1. **Установите на компьютер** Для Windows выберите x64. На Mac с чипом Apple откройте DMG и перенесите приложение в «Программы». Для новой системы укажите пустую системную папку и дождитесь запуска службы. Папку для фото выберете на телефоне.
-2. **Отсканируйте нужный код** Если приложения нет, выберите на Mac «QR для загрузки» и используйте камеру телефона. После установки подключите оба устройства к одной сети. На Mac выберите «Код подключения», в FlashNAS APP — «Сканировать QR-код» и наведите камеру на код подключения. Создайте первую учётную запись администратора и личную папку или войдите в свою запись.
-3. **Скопируйте альбом** В разделе «Я → Резервное копирование альбомов» разрешите доступ к фото, выберите альбомы и папку, нажмите «Создать резервную копию сейчас». Откройте оригинал в Finder или Проводнике.
-
-<p align="center"><a href="https://flashnas.tech/media/product/finder.webp"><img src="https://flashnas.tech/media/product/finder.webp" alt="Файл IMG_0428.jpg и сведения о нём в Finder." width="100%"></a></p>
-
-> **Что будет, если удалить фото с iPhone?**
->
-> После завершения копирования можно удалить снимок из альбома iPhone. Копия останется в папке резервных копий на NAS.
-
-[Где хранятся фото](https://flashnas.tech/ru/#get-photo) · [Настройка NAS](https://flashnas.tech/help/server-desktop/ru/) · [Руководство для телефона](https://flashnas.tech/help/mobile-client/ru/)
-
-<a name="features"></a>
-
-## Возможности
-
-**Small on purpose. Fast by design.** Храните файлы на домашнем компьютере и управляйте ими с телефона в приложении без рекламы. Веб-версия в разработке. Файлы остаются на вашем диске. FlashNAS не предоставляет облачное хранилище и не обслуживает серверы ретрансляции файлов, поэтому подписка не нужна.
-
-✓ Поддерживается · △ Есть условия · [Возможности и загрузки](https://flashnas.tech/ru/download/#features)
-
-| Возможности сервера NAS | Windows | macOS | Linux |
-| --- | :---: | :---: | :---: |
-| Сервер NAS | ✓ | ✓ | ✓ |
-| Приём резервных копий фото и видео | ✓ | ✓ | ✓ |
-| Хранение альбомов и файлов | ✓ | ✓ | ✓ |
-| Полнотекстовая индексация | ✓ | ✓ | ✓ |
-| Синхронизация файлов | ✓ | ✓ | ✓ |
-| Несколько пользователей и семейный доступ | ✓ | ✓ | ✓ |
-| SMB / WebDAV | △ | ✓ | ✓ |
-| Выполнение удалённых загрузок | ✓ | ✓ | ✓ |
-| Прямой эфир и запись с камер | ✓ | ✓ | ✓ |
-| Удалённый доступ / прямое P2P-соединение | △ | △ | △ |
-
-| Возможности приложения | Android | iOS |
-| --- | :---: | :---: |
-| Автоматическое резервное копирование фото и видео | ✓ | △ |
-| Управление альбомами | ✓ | ✓ |
-| Скорость воспроизведения и совместимость видео | ✓ | ✓ |
-| Управление файлами | ✓ | ✓ |
-| Полнотекстовый поиск | ✓ | ✓ |
-| Просмотр без сети | ✓ | ✓ |
-| Синхронизация файлов | ✓ | △ |
-| Несколько пользователей и семейный доступ | ✓ | ✓ |
-| Переключение между NAS и учётными записями | ✓ | ✓ |
-| Запуск загрузок на NAS | ✓ | ✓ |
-| Просмотр камер в реальном времени и в записи | ✓ | ✓ |
-| Удалённый доступ / прямое P2P-соединение | △ | △ |
-
-**Фото и видео, которые легко открыть** Смотрите Motion Photos с Android на iPhone и Live Photos с iPhone на Android. Выбирайте скорость воспроизведения. FlashNAS адаптирует видео к устройству для более плавного просмотра. Одним касанием превратите открытую папку в альбом.
-
-**△ Копирование и синхронизация на iPhone** iOS выбирает время для фонового резервного копирования. Синхронизация файлов приостанавливается в фоне и продолжается при открытии приложения. На обеих платформах разрешите чтение и запись в выбранных папках.
-
-**△ Общий доступ к файлам Windows** Если общий доступ Windows занимает порт 445, служба SMB в FlashNAS недоступна. WebDAV продолжает работать.
-
-<a name="remote"></a>
-
-### △ Удалённый доступ · Официальное приложение
-
-Приложение сначала проверяет локальную сеть, затем Tailcat, если он включён. Tailcat предпочитает прямое P2P-соединение и может передавать зашифрованный трафик через общедоступный сервер DERP. При необходимости приложение автоматически переключается на другие настроенные маршруты. NAS должен быть в сети. Когда администратор включит P2P, войдите один раз через домашний Wi-Fi или импортируйте полный код подключения из надёжного источника. Для прямого доступа по IPv6 обе сети должны быть доступны друг другу.
-
-**Другие способы подключения** Можно выбрать ZeroNews, ngrok или Cloudflare Tunnel. Бесплатный тариф ngrok включает 1 GB исходящего трафика в месяц. Для Cloudflare Tunnel нужен домен под вашим управлением в Cloudflare. Используйте свою учётную запись или токен. Действуют условия и тарифы провайдера.
-
-[Tailcat](https://github.com/tailscale/tailcat) · [ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) · [ngrok](https://ngrok.com/docs/pricing-limits/free-plan-limits/) · [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/)
-
-### Несколько устройств и просмотр без сети
-
-Подключите несколько NAS и переключайтесь между учётными записями на каждом из них. Без сети можно просматривать миниатюры из кеша текущей учётной записи на телефоне. Заранее скачайте оригиналы.
-
-**Поиск по содержимому** Поиск работает в DOCX, XLSX, PPTX, TXT и незашифрованных PDF, в которых можно выделять текст.
-
-**Общий доступ и синхронизация** Откройте членам семьи доступ к общим папкам через их учётные записи NAS. FlashNAS не создаёт публичные ссылки и не хранит историю версий. Синхронизация работает между телефоном и NAS. Прямая синхронизация двух NAS пока недоступна.
-
-**Выберите по папке на телефоне и на NAS. Изменения и удаления синхронизируются в обе стороны.**
-
-<details>
-<summary><strong>Где хранятся фото · Условие копирования</strong></summary>
-
-- **А новые снимки?** Включите «Автоматическое резервное копирование». Фото передаются, когда телефон разрешает работу приложения и выполнены условия Wi-Fi или зарядки. Выключенный или спящий компьютер файлы не принимает.
-- На странице проверьте завершенные и общее количество, или нажмите в правом верхнем углу «Записи резервного копирования», чтобы просмотреть конкретные задачи. При необходимости нажмите «Пауза», а затем «Продолжить».
-
-<p align="center"><a href="https://flashnas.tech/media/product/ios-backup.webp"><img src="https://flashnas.tech/media/product/ios-backup.webp" alt="Папка назначения · Интерфейс на английском" width="44%"></a> &nbsp; <a href="https://flashnas.tech/media/product/android-backup.webp"><img src="https://flashnas.tech/media/product/android-backup.webp" alt="Альбомы и Wi-Fi · Интерфейс на китайском" width="44%"></a></p>
-
-Папка назначения · Интерфейс на английском · Альбомы и Wi-Fi · Интерфейс на китайском
-
-</details>
-
-<details>
-<summary><strong>Общий доступ и передача файлов</strong></summary>
-
-- Откройте папку назначения и выберите файл через «Файлы → Добавить → Загрузить файл». Проверьте историю передачи и откройте файл в новой папке.
-- Скачивание на телефон: в списке файлов нажмите на файл, чтобы войти в режим выбора, отметьте нужные файлы и нажмите «Скачать». После завершения загрузки на Android её можно найти в разделе «Скачать» в приложении «Управление файлами» на телефоне; при выборе места сохранения следуйте инструкциям.
-- Нажмите на иконку «Переносы» в верхней части страницы файлов или откройте «Я → Записи задач», чтобы просмотреть прогресс и результат каждого файла. Загруженные задачи можно продолжить, а неудачные — повторить.
-
-</details>
-
-<details>
-<summary><strong>Общий доступ по SMB · WebDAV</strong></summary>
-
-1. В настройках сетевого доступа убедитесь, что SMB включён. Запишите адрес компьютера и имя общего ресурса.
-2. На Mac нажмите ⌘K в Finder и введите адрес SMB. В Windows укажите путь в адресной строке Проводника.
-3. Войдите под своей учётной записью NAS. Доступ каждого зависит от его прав.
-
-Откройте в приложении для мобильных устройств «Больше → Обмен сетью», найдите WebDAV и скопируйте полный адрес. Сначала убедитесь, что телефон, компьютер, к которому вы обращаетесь за файлами, и NAS подключены к одному домашнему интернету.
-
-</details>
-
-<details>
-<summary><strong>Удалённая загрузка</strong></summary>
-
-- На телефоне добавьте ссылку в разделе удалённых загрузок.
-- Выберите папку и отправьте задание. После его принятия можно закрыть приложение. Оставьте компьютер в сети.
-- В списке задач следите за загрузкой, приостанавливайте и возобновляйте её. Откройте готовый файл в папке назначения.
-
-<p align="center"><a href="https://flashnas.tech/media/product/download-ui.webp"><img src="https://flashnas.tech/media/product/download-ui.webp" alt="Удалённая загрузка" width="60%"></a></p>
-
-</details>
-
-### Камеры
-
-Смотрите прямой эфир и записи со звуком, если камера передаёт совместимую аудиодорожку. Сохраняйте видео в выбранную папку NAS круглосуточно или по недельному расписанию. Задайте срок хранения и лимит места для каждой камеры. На срок также влияют битрейт и свободное место. В приложении нет двусторонней связи, управления PTZ и уведомлений о движении.
-
-[Руководство по подключению камер](https://flashnas.tech/ru/camera-compatibility/)
-
-<details>
-<summary><strong>Камеры</strong></summary>
-
-- На телефоне выберите камеру, дату и время. На срок хранения влияют свободное место и битрейт.
-- Храните записи с камеры у входа в отдельном альбоме, скрыв их из общего списка фото.
-
-<p align="center"><a href="https://flashnas.tech/media/product/nvr-ui.webp"><img src="https://flashnas.tech/media/product/nvr-ui.webp" alt="Камеры" width="60%"></a></p>
-
-</details>
-
-<details>
-<summary><strong>Подключение и учётные записи</strong></summary>
-
-- Скопируйте ссылку для подключения на компьютере или получите её от того, кому доверяете. Выберите «Вставить» на экране подключения телефона и проверьте отображаемое устройство.
-- Войдите в свою учетную запись для этого NAS. Если идентификатор устройства не совпадает, остановитесь и уточните данные у владельца. Не вводите свой пароль на незнакомом устройстве.
-
-</details>
-
-<a name="privacy"></a>
-
-## Безопасность и конфиденциальность
-
-Достаточно учётной записи NAS. Облачная учётная запись FlashNAS не нужна. Служба поддержки получает журналы диагностики только по вашей инициативе.
-
-- После настройки можно открывать файлы и делать копии даже без интернета или при сбое сайта FlashNAS. Для этого устройства должны видеть друг друга в домашней сети.
-- Перед очисткой телефона откройте оригинал на компьютере. Копирование не удаляет фото с телефона. Для важных файлов сделайте отдельную копию.
-
-[Конфиденциальность](https://flashnas.tech/ru/privacy/) · [Условия](https://flashnas.tech/ru/terms/)
+FlashNAS превращает домашний компьютер в сетевое хранилище NAS. Выберите альбомы на iPhone или смартфоне с Android, и резервные копии фотографий и видео сохранятся в указанной вами папке на компьютере. Оригиналы можно открыть прямо в файловом менеджере.
 
 <a name="install"></a>
 
-## Установка и обновления
+**[Скачать](https://flashnas.tech/ru/download/)** · [Официальный сайт](https://flashnas.tech/ru/) · [▶ Посмотреть обзор FlashNAS](https://flashnas.tech/ru/#overview) · [Видеоуроки](https://flashnas.tech/ru/tutorials/)
 
-Установщик сервера для Windows x64, Mac с чипом Apple и поддерживаемых устройств на Debian 13 ARM64 занимает около 16–32 MB. Приложение занимает около 30 MB. Обязательные компоненты загружаются при установке, дополнительные — по мере необходимости. Оставьте компьютер включённым, отключите спящий режим и освободите место для копий и записей.
+<p align="center"><a href="https://flashnas.tech/ru/#overview"><img src="https://flashnas.tech/media/overview-brand.webp" width="400" alt="FlashNAS — Small on purpose. Fast by design."></a></p>
 
-### Проверка обновлений
-
-Для обновления Android нужна совместимая подпись. Чтобы сохранить данные, проверяйте свою сборку на устройстве, где FlashNAS ещё не установлен.
-
-- **Сервер NAS** Откройте на компьютере раздел «Ещё → Обновление ПО», дождитесь завершения проверки. На странице будут показаны установленная версия и доступные для обновления версии. Если требуется обновление, сначала дождитесь завершения задач по загрузке или резервному копированию на телефоне, затем нажмите «Обновить и перезапустить». На экране будет отображаться прогресс загрузки и установки.
-- **Android APK** Откройте на телефоне «Я → Настройки → О приложении» и нажмите «Проверить наличие обновлений». После обнаружения новой версии просмотрите версию и описание обновлений, затем нажмите «Скачать обновление». Дождитесь завершения загрузки.
-- При ошибке проверки остановите установку. Версию из магазина или TestFlight обновляйте через тот же канал.
-
-<a name="cost"></a>
-
-### Сервер NAS · 30 дней бесплатно · Разовая покупка
-
-Пробный период начинается после первоначальной настройки администратором. Предоплаты и автоматических списаний нет. По окончании срока без лицензии по-прежнему можно просматривать, скачивать и экспортировать доступные вам файлы. Загрузка на NAS, редактирование и создание новых копий ограничены.
-
-Каждую лицензию можно использовать только на одном NAS одновременно. Купленной версией можно пользоваться сколько угодно. Ваш NAS проверяет сертификат без подключения к интернету. Если вы потеряете сертификат, его можно восстановить по электронной почте.
-
-[Цены и пробный период](https://flashnas.tech/ru/pricing/) · [Условия](https://flashnas.tech/ru/terms/)
-
-<a name="why"></a>
-
-## Как появился FlashNAS
-
-Мы создали FlashNAS, чтобы использовать компьютер и диски, которые уже были у нас дома.
-
-На наших дисках ещё было место для документов, фотографий и видео.
-
-Установите приложение и выберите папку. Можно продолжать работу без форматирования диска, смены системы и настройки контейнеров.
-
-<p align="center"><a href="https://flashnas.tech/media/crew/first-light.mp4?v=502865fbe41d"><img src="https://flashnas.tech/media/crew/first-light.webp" alt="Смотреть ролик" width="52%"></a><br>
-<a href="https://flashnas.tech/media/crew/first-light.mp4?v=502865fbe41d">Смотреть ролик</a> &nbsp;·&nbsp; <a href="https://flashnas.tech/ru/#walkthrough">Иллюстрированные инструкции · 6</a></p>
-
-<a name="compare"></a>
-
-## Где хранить семейные файлы?
-
-|  | Отдельный NAS | Облачный диск | FlashNAS |
-| --- | --- | --- | --- |
-| Оборудование | Отдельный корпус и диски | Место у поставщика | Ваш компьютер и диск |
-| Настройка | Настроить устройство | Войти в сервис | Установить приложение и выбрать папку |
-| Расположение файлов | Диски NAS | Серверы поставщика | Папка на вашем диске |
-| Текущие расходы | Энергия, диски и допуслуги | Зависят от тарифа | Энергия и диски, без подписки FlashNAS |
-
-FlashNAS рассчитан на повседневное хранение. Для управления виртуальными машинами, контейнерами и RAID используйте привычные инструменты.
-
-<a name="community"></a>
-
-## Сообщество и обратная связь
-
-На телефоне откройте «Я → Связаться с нами». Укажите время, свои действия и сообщение на экране. Например, напишите, на какой фотографии остановилось резервное копирование.
-
-Не публикуйте коды подключения, исходные журналы или личные фотографии. Сообщайте о проблемах безопасности конфиденциально через сайт.
-
-[Сообщить о проблеме безопасности](https://github.com/flashnas-tech/flashnas-mobile/blob/main/SECURITY.md)
-
-<p><a href="https://flashnas.tech/ru/support/">Поддержка</a> &nbsp;·&nbsp; <a href="https://www.reddit.com/user/FlashNAS/">Reddit</a> &nbsp;·&nbsp; <a href="https://www.youtube.com/@FlashNAS">YouTube</a> &nbsp;·&nbsp; <a href="https://x.com/FlashNASTech">X</a></p>
-
-<a name="partners"></a>
-
-### Сотрудничество и сторонние компоненты
-
-Медиа (FFmpeg) · Синхронизация (Syncthing) · Загрузки (Gopeed) · Камеры (go2rtc)
-
-[Поддержка](https://flashnas.tech/ru/support/) · [Открытый код](https://flashnas.tech/ru/licenses/) · [Сторонние компоненты](https://github.com/flashnas-tech/flashnas-mobile/blob/main/THIRD-PARTY.md)
-
-<a name="development"></a>
-
-## Сборка FlashNAS из исходного кода
-
-[FlashNAS Mobile · Android / iOS](https://github.com/flashnas-tech/flashnas-mobile/blob/main/client/README.md)
+<p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Русский</strong> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
 <a name="map"></a>
 
-## Карта репозитория
+## Скачивание и проверка
 
-[GitHub Releases](https://github.com/flashnas-tech/flashnas-releases/releases) · [FlashNAS Mobile](https://github.com/flashnas-tech/flashnas-mobile/blob/main/README.md)
+**[GitHub Releases](https://github.com/flashnas-tech/flashnas-releases/releases)** · [`manifests/`](../../manifests/main/) · [`catalog/`](../../catalog/) · [`bootstrap/`](../../bootstrap/main/)
 
+В GitHub Releases выберите файл для своей операционной системы и архитектуры процессора. После скачивания сравните контрольную сумму SHA-256 файла со значением в манифесте того же выпуска. Если значения различаются, не устанавливайте файл.
+
+### Архив выпусков · [2026-12-28](https://github.com/flashnas-tech/flashnas-releases/tree/20261228)
+
+- **macOS · Apple silicon · 5.0.0** `FlashNAS-5.0.0-macos-arm64.dmg` · [`macos-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/macos-arm64.json)<br>
+  SHA-256 `3d5de34ebb4dca4818550481635b2b187c67c54d69336ef3a6da273aeeffcbdf`
+
+- **Android · ARM64 · 5.0.1** `flashnas-5.0.1-android-arm64.apk` · [`android-arm64.json`](https://github.com/flashnas-tech/flashnas-releases/blob/20261228/manifests/main/android-arm64.json)<br>
+  SHA-256 `e65f2b100ad27393e4404dfafdb73845407a609f1323f7fb53068ce48d59c4ab`
+
+В командах ниже замените `FILE` именем скачанного файла.
+
+```sh
+# macOS
+shasum -a 256 "FILE"
+
+# Linux
+sha256sum "FILE"
+```
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath "FILE"
+```
+
+<a name="development"></a>
 <a name="license"></a>
 
-## FlashNAS Mobile · License · Лицензия
+## Исходный код и лицензия мобильного приложения
 
-**Код FlashNAS** [GNU Affero General Public License v3.0 (AGPL-3.0-only)](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE)
+Исходный код мобильного приложения распространяется по лицензии AGPL-3.0-only. Для программного обеспечения хоста действует отдельная лицензия.
 
-Собственный код FlashNAS Mobile можно использовать, изменять и распространять, в том числе в коммерческих целях. При распространении предоставляйте соответствующий исходный код согласно лицензии. Если изменённая версия допускает взаимодействие по сети, на видном месте предложите всем, кто работает с ней удалённо, бесплатно получить соответствующий исходный код.
+[Android 5.0.1 · `android-v5.0.1`](https://github.com/flashnas-tech/flashnas-mobile/tree/android-v5.0.1) · [`android-release/README.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/android-release/README.md) · [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/LICENSE) · [`THIRD-PARTY.md`](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.1/THIRD-PARTY.md)
 
-**[Коммерческая лицензия](https://github.com/flashnas-tech/flashnas-mobile/blob/main/COMMERCIAL.md)** AGPL разрешает коммерческое использование. Для иных условий интеграции в закрытые продукты, предустановки или OEM-распространения свяжитесь с нами.
-
-**[Правила использования бренда](https://github.com/flashnas-tech/flashnas-mobile/blob/main/TRADEMARK.md)** Использование названия и логотипа FlashNAS регулируется правилами бренда. У сторонних компонентов свои лицензии.
-
-[Лицензия на исходный код](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE) · [Сторонние компоненты](https://github.com/flashnas-tech/flashnas-mobile/blob/main/THIRD-PARTY.md) · [Участие в проекте](https://github.com/flashnas-tech/flashnas-mobile/blob/main/CONTRIBUTING.md) · [Соглашение с участниками](https://github.com/flashnas-tech/flashnas-mobile/blob/main/CLA.md) · [Сообщить о проблеме безопасности](https://github.com/flashnas-tech/flashnas-mobile/blob/main/SECURITY.md)
+[FlashNAS Mobile](https://github.com/flashnas-tech/flashnas-mobile) · [support@flashnas.tech](mailto:support@flashnas.tech)

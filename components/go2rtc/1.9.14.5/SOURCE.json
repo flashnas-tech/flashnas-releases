@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "component": "go2rtc",
+  "productVersion": "1.9.14.5",
+  "upstreamVersion": "1.9.14",
+  "upstreamRepository": "https://github.com/AlexxIT/go2rtc",
+  "upstreamTag": "v1.9.14",
+  "upstreamCommit": "b5948cfb25404cc5cb37b166ecaa2dca20b11d4b",
+  "upstreamArchiveUrl": "https://github.com/AlexxIT/go2rtc/archive/refs/tags/v1.9.14.tar.gz",
+  "upstreamArchiveSha256": "e3d59e553dfd0085889a2956281cfc0fd78bb7b4d6269d1c90c217d2ffcf2c7b",
+  "license": "MIT",
+  "licenseFile": "LICENSE",
+  "patches": [
+    {
+      "id": "tuya-china-phone-and-videolock",
+      "description": "Accept Tuya videolock cameras and use the verified China phone Smart API login contract in discovery and stream creation",
+      "files": [
+        "internal/tuya/tuya.go",
+        "pkg/tuya/helper.go",
+        "pkg/tuya/smart_api.go",
+        "pkg/tuya/helper_test.go",
+        "internal/tuya/tuya_test.go",
+        "internal/app/app.go"
+      ]
+    },
+    {
+      "id": "product-version",
+      "description": "Expose the product-maintained version while retaining upstream provenance",
+      "files": [
+        "main.go"
+      ]
+    },
+    {
+      "id": "tuya-bounded-session-startup",
+      "description": "Bound Tuya HTTP, MQTT and WebRTC startup waits and make session cleanup idempotent",
+      "files": [
+        "pkg/tuya/client.go",
+        "pkg/tuya/cloud_api.go",
+        "pkg/tuya/interface.go",
+        "pkg/tuya/mqtt.go",
+        "pkg/tuya/smart_api.go",
+        "pkg/tuya/timeout.go",
+        "pkg/tuya/timeout_test.go"
+      ]
+    },
+    {
+      "id": "tuya-monotonic-receiver-timestamps",
+      "description": "Keep Tuya RTP timestamps monotonic and reconnect failed, disconnected or media-idle sessions",
+      "files": [
+        "pkg/tuya/client.go",
+        "pkg/tuya/media_idle.go",
+        "pkg/tuya/media_idle_test.go",
+        "pkg/tuya/peer_state.go",
+        "pkg/tuya/peer_state_test.go",
+        "pkg/tuya/timestamp.go",
+        "pkg/tuya/timestamp_test.go"
+      ]
+    },
+    {
+      "id": "core-waiter-result-order",
+      "description": "Publish the terminal Waiter error before waking concurrent readers",
+      "files": [
+        "pkg/core/waiter.go",
+        "pkg/core/waiter_test.go"
+      ]
+    },
+    {
+      "id": "recording-clock-guard",
+      "description": "Close a recording consumer on a media time discontinuity before delivering the packet",
+      "files": [
+        "main.go",
+        "internal/rtsp/rtsp.go",
+        "pkg/rtsp/consumer.go",
+        "pkg/rtsp/conn.go",
+        "pkg/rtsp/recording_clock.go",
+        "pkg/rtsp/recording_clock_test.go"
+      ]
+    },
+    {
+      "id": "recording-queue-delay",
+      "description": "Confirm sustained receiver lag before rotating an archive session",
+      "files": [
+        "internal/rtsp/rtsp.go",
+        "pkg/rtsp/conn.go",
+        "pkg/rtsp/consumer.go",
+        "pkg/rtsp/recording_clock.go",
+        "pkg/rtsp/recording_clock_test.go",
+        "main.go"
+      ]
+    }
+  ],
+  "patchSha256": {
+    "patches/0001-tuya-china-phone-and-videolock.patch": "4c5a2b435720079dedeaf25c18e75d64c4d584243bce3599d1037562d0895df3",
+    "patches/0002-tuya-bounded-session-startup.patch": "a23073c4bd5847d6a43d95463153c9daff2e16e72474a2e5b189c99e9649b4c1",
+    "patches/0003-tuya-monotonic-receiver-timestamps.patch": "c30cb15e6358b3c6e87603f9546abe6fa0e0f87037896de70d4f67a1369e8f98",
+    "patches/0004-core-waiter-result-order.patch": "3a1d78ec550de7e45cd3288227b238c8f627a10c1d359308c167c0817abfece3",
+    "patches/0005-recording-clock-guard.patch": "0c2e81fb74e96aa34ff78ea40477a9a9bf9edc50383a0575cdf141189946af30",
+    "patches/0006-recording-queue-delay.patch": "7af5e843675ab304c9d74d6387d7dfc0eb7d41572d38103a498fe3734e45dde0"
+  },
+  "build": {
+    "goToolchain": "go1.25.6",
+    "targets": [
+      "darwin/arm64",
+      "windows/amd64"
+    ],
+    "reproducibility": "GOTOOLCHAIN=go1.25.6+auto; GOFLAGS=-buildvcs=false; CGO_ENABLED=0; -trimpath; -ldflags=-s -w"
+  },
+  "sourceFetchedAt": "2026-08-24",
+  "sourcePolicy": "Vendored source is the build input; generated platform binaries and Skill-tool archives remain deployment artifacts."
+}

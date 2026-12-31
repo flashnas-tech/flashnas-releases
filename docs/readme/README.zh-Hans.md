@@ -14,10 +14,12 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-Mac 和 Windows 首次安装时会联网下载必需组件。解包体积只统计程序文件，实际磁盘占用随系统和数据而变。 1 MB = 1,000,000 B.
+FlashNAS Hub 是三个主机平台的必需组件，由系统自动安装。Debian 即使用本地安装包，首次设置时也要联网下载 Hub。
+
+Mac 和 Windows 首次安装时会联网下载必需组件。解包体积只统计程序文件，实际磁盘占用随系统和数据而变。
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -25,7 +27,7 @@ Mac 和 Windows 首次安装时会联网下载必需组件。解包体积只统�
 - **Windows** — 安装程序未签名，请先核对 SHA-256，再运行。
 - **Android** — 打开 APK，点击“安装”。
 
-### Debian 13 · ARM64
+### Debian 13 (Trixie) · ARM64
 
 **在线安装，只下载脚本**
 
@@ -47,7 +49,7 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 
 | 组件 | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| 运行小程序 · Hub | 18.99 MB | 19.04 MB | 按需下载 |
+| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | 视频处理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 照片元数据 · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 图片转换 | sips | ImageMagick · 12.29 MB | APT |
@@ -57,14 +59,13 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 
 | 功能 | 组件 | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
-| 运行小程序 | Hub | 已包含 | 已包含 | 22.89 MB |
 | 文件同步 | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
 | 摄像头直播 | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
 | 摄像头录像 | NVR | 40 KB | 40 KB | 40 KB |
 | 执行远程下载 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 远程访问 / P2P 直连 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-共用组件只需下载一次。摄像头录像需要 Hub、go2rtc 和 NVR，Debian 全新安装后启用录像约需再下载 36.69 MB。
+共用组件只需下载一次。摄像头录像需要 Hub、go2rtc 和 NVR，Debian 全新安装后启用录像约需再下载 13.80 MB。
 
 ## 功能说明
 

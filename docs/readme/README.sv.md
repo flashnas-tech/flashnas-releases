@@ -14,10 +14,12 @@ FlashNAS gör din hemdator till en NAS. På din iPhone eller Android-telefon kan
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-Mac och Windows hämtar nödvändiga komponenter vid installationen. Uppackad storlek avser bara programfilerna. Faktisk diskanvändning varierar. 1 MB = 1,000,000 B.
+FlashNAS Hub krävs på alla tre serverplattformarna och installeras automatiskt. Debian hämtar Hub vid den första konfigurationen även vid lokal installation.
+
+Mac och Windows hämtar nödvändiga komponenter vid installationen. Uppackad storlek avser bara programfilerna. Faktisk diskanvändning varierar.
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -25,7 +27,7 @@ Mac och Windows hämtar nödvändiga komponenter vid installationen. Uppackad st
 - **Windows** — Kontrollera SHA-256 innan du kör det osignerade installationsprogrammet.
 - **Android** — Öppna APK-filen och tryck på Installera.
 
-### Debian 13 · ARM64
+### Debian 13 (Trixie) · ARM64
 
 **Online · endast skriptet**
 
@@ -47,7 +49,7 @@ Skriptet hämtar installationsfilen vid behov och verifierar den. Båda metodern
 
 | Komponent | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| Köra tilläggsappar · Hub | 18.99 MB | 19.04 MB | Hämtas vid behov |
+| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | Videobearbetning · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Fotometadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Bildkonvertering | sips | ImageMagick · 12.29 MB | APT |
@@ -57,7 +59,6 @@ Skriptet hämtar installationsfilen vid behov och verifierar den. Båda metodern
 
 | Funktion | Komponent | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
-| Köra tilläggsappar | Hub | Ingår | Ingår | 22.89 MB |
 | Filsynkronisering | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
 | Direktvideo | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
 | Kamerainspelning | NVR | 40 KB | 40 KB | 40 KB |

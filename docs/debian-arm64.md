@@ -2,6 +2,8 @@
 
 These instructions cover a fresh installation of [FlashNAS 5.0.7](https://github.com/flashnas-tech/flashnas-releases/releases/tag/v5.0.7). FlashNAS runs directly on Debian.
 
+FlashNAS Hub is required on all three server platforms. Setup downloads it automatically. On Debian, this happens during first setup even with a local installer. The script and installer total 31.11 MB. Hub adds 22.89 MB, bringing the fresh download to **54.01 MB** before APT packages. The server cannot start until the matching Hub is ready.
+
 ## Before running a command as root
 
 - Use an interactive terminal on [Debian 13 (Trixie)](https://www.debian.org/releases/trixie/index.en.html) with an ARM64 package database, systemd running and a trusted LAN interface with a private IPv4 address. Use `ip -brief address` to identify it.

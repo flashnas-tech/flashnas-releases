@@ -14,10 +14,12 @@ FlashNAS zamienia domowy komputer w serwer NAS. Na iPhonie lub telefonie z Andro
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-Mac i Windows pobierają wymagane składniki podczas instalacji. Rozmiar po rozpakowaniu obejmuje tylko pliki programu. Faktyczne użycie dysku może się różnić. 1 MB = 1,000,000 B.
+FlashNAS Hub jest wymagany na wszystkich trzech platformach serwerowych i instaluje się automatycznie. Debian pobiera go podczas pierwszej konfiguracji również przy instalacji lokalnej.
+
+Mac i Windows pobierają wymagane składniki podczas instalacji. Rozmiar po rozpakowaniu obejmuje tylko pliki programu. Faktyczne użycie dysku może się różnić.
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -25,7 +27,7 @@ Mac i Windows pobierają wymagane składniki podczas instalacji. Rozmiar po rozp
 - **Windows** — Sprawdź SHA-256 przed uruchomieniem niepodpisanego instalatora.
 - **Android** — Otwórz APK i stuknij Zainstaluj.
 
-### Debian 13 · ARM64
+### Debian 13 (Trixie) · ARM64
 
 **Online · tylko skrypt**
 
@@ -47,7 +49,7 @@ Skrypt w razie potrzeby pobiera instalator i sprawdza go. Obie metody mogą uży
 
 | Składnik | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| Uruchamianie aplikacji · Hub | 18.99 MB | 19.04 MB | Pobieranie na żądanie |
+| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | Przetwarzanie wideo · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Metadane zdjęć · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Konwersja obrazów | sips | ImageMagick · 12.29 MB | APT |
@@ -57,7 +59,6 @@ Skrypt w razie potrzeby pobiera instalator i sprawdza go. Obie metody mogą uży
 
 | Funkcja | Składnik | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
-| Uruchamianie aplikacji | Hub | W zestawie | W zestawie | 22.89 MB |
 | Synchronizacja plików | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
 | Podgląd na żywo | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
 | Nagrywanie z kamer | NVR | 40 KB | 40 KB | 40 KB |

@@ -10,16 +10,18 @@ The installers start setup. A fresh desktop install also downloads required file
 | --- | ---: | ---: | ---: | ---: |
 | Mac with Apple silicon | 32.38 MB | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | 21.61 MB | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 ARM64 | 42 KB script + 31.07 MB installer | Debian packages as needed | **31.11 MB** + APT | 77.10 MB + system tools |
+| Debian 13 (Trixie) ARM64 | 42 KB script + 31.07 MB installer | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | 29.50 MB APK | — | **29.50 MB** | 71.28 MB |
 
-MB = 1,000,000 bytes. Transfers count the installation files once, excluding metadata and retries. Unpacked sizes sum the matching 5.0.7 server and required component ZIP contents, or the APK contents on Android. They estimate program files only. Disk usage varies with the installer, system libraries, filesystem, caches and your data. On Debian allow more than 2 GiB free under `/var/lib` plus staging space under `/var/tmp`.
+FlashNAS Hub is required on all three server platforms. Setup downloads it automatically. On Debian, this happens during first setup even with a local installer.
+
+Transfers count the installation files once, excluding metadata and retries. Unpacked sizes sum the matching 5.0.7 server and required component ZIP contents, or the APK contents on Android. They estimate program files only. Disk usage varies with the installer, system libraries, filesystem, caches and your data. On Debian allow more than 2 GiB free under `/var/lib` plus staging space under `/var/tmp`.
 
 ### What setup fetches
 
 | Purpose | Mac | Windows | Debian |
 | --- | ---: | ---: | --- |
-| Hub for add-on apps | 18.99 MB | 19.04 MB | On demand |
+| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | Video processing and inspection · FFmpeg and FFprobe | 20.29 MB | 62.41 MB | APT |
 | Photo metadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Image conversion | System sips | ImageMagick 12.29 MB | APT |
@@ -32,14 +34,13 @@ Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component de
 | Feature | What gets downloaded | Mac | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | Photo backup, albums, file browsing, SMB and WebDAV | Included in base setup | — | — | — |
-| Run add-on apps | Hub, shared by apps | Included | Included | 22.89 MB |
 | Sync folders | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
 | View camera streams | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
 | Record cameras | NVR app, uses go2rtc | 40 KB | 40 KB | 40 KB |
 | Start downloads on your server | Gopeed + remote downloader app | 39.81 MB | 40.39 MB | 38.80 MB |
 | Peer-to-peer access | Tailcat | 7.06 MB | 7.67 MB | [7.08 MB from Tailscale](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) |
 
-Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on a fresh Debian host needs Hub, go2rtc and the NVR app, about 36.69 MB together. Third-party tunnels are separate and vary by provider.
+Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and NVR. Hub is already installed. Third-party tunnels are separate and vary by provider.
 
 ## Verify the files
 

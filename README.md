@@ -12,18 +12,45 @@ FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone t
 
 | Device | Installer | Setup downloads | Total download | Unpacked |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 recommended | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installation script · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(recommended)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Unpacked package sizes estimate program files only. Actual disk use varies.
 
-**SHA-256** · [Windows / Debian](versions/5.0.7/SHA256SUMS) · [macOS / Android](versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · App Store release in progress.** Apple silicon only. No Intel Mac build.
+
+[SHA-256 · Windows / macOS / Debian / Android](versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Open the disk image and drag FlashNAS to Applications. Apple has notarized the signed app.
 - **Windows** — Check SHA-256 before running the unsigned installer.
 - **Android** — Open the APK and tap Install.
+
+Start the server and wait for it to be ready. On the same home network, use the app to scan the connection QR code, not the download code. Create the first administrator account. To update, open Software updates on the server or check for updates in the Android app.
+
+<details>
+<summary>Edge blocked the download or Windows showed a warning?</summary>
+
+1. This installer is unsigned. In Edge, press Ctrl+J to review the warning. Only if Edge says this official file is uncommon, choose More options → Keep → Show more → Keep anyway. Leave SmartScreen on.
+2. Open PowerShell in the download folder. Run this check. Stop if the result is not `True`, a threat is reported, or your administrator blocks the file.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+If SmartScreen only says the verified app is unrecognized, choose More info → Run anyway if available.
+
+[Download the Windows installer again](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>No camera picture on Windows?</summary>
+
+Start playback. In Task Manager → Details, right-click `go2rtc.exe` → Open file location. In Windows Security → Firewall & network protection → Allow an app through firewall → Change settings, select that exact file (Allow another app if missing). Allow Private only on a trusted home network. Retry on the same Wi-Fi.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

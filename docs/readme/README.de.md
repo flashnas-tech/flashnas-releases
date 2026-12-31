@@ -12,18 +12,45 @@ FlashNAS macht deinen Computer zu Hause zum NAS. Auf deinem iPhone oder Android-
 
 | Gerät | Installationsdatei | Zusätzlich | Gesamt | Entpackt |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 empfohlen | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 Installationsskript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(empfohlen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Die entpackte Größe umfasst nur Programmdateien. Der tatsächliche Platzbedarf variiert.
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · Veröffentlichung im App Store läuft.** Nur für Macs mit Apple-Chip. Keine Version für Intel-Macs.
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Das Image öffnen und FlashNAS in Programme ziehen. Die App ist signiert und von Apple notarisiert.
 - **Windows** — Vor dem Start des unsignierten Installers SHA-256 prüfen.
 - **Android** — APK öffnen und auf Installieren tippen.
+
+Sobald der Server läuft, im selben Heimnetz mit der App den Verbindungs-QR-Code statt des Downloadcodes scannen und das erste Administratorkonto erstellen. Updates am Server unter „Softwareupdates“ oder in der Android-App prüfen.
+
+<details>
+<summary>Hat Edge den Download blockiert oder zeigt Windows eine Warnung an?</summary>
+
+1. Dieses Installationsprogramm ist nicht signiert. Drücke in Edge Strg+J und prüfe die Warnung für diese Datei. Wähle nur bei einer Warnung wegen eines ungewöhnlichen Downloads aus dieser Veröffentlichung Weitere Optionen → Beibehalten → Mehr anzeigen → Trotzdem beibehalten. Lass SmartScreen aktiviert.
+2. Öffne PowerShell im Downloadordner und führe diese Prüfung aus. Brich ab, wenn das Ergebnis nicht `True` ist, eine Bedrohung gemeldet wird oder dein Administrator die Datei blockiert.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+Wenn bei der geprüften Datei nur eine Warnung wegen eines unbekannten Herausgebers erscheint, wähle Weitere Informationen → Trotzdem ausführen, sofern verfügbar.
+
+[Windows-Installationsprogramm erneut herunterladen](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Kein Kamerabild unter Windows?</summary>
+
+Starte die Wiedergabe. Klicke im Task-Manager unter Details mit der rechten Maustaste auf `go2rtc.exe` → Dateipfad öffnen. Wähle unter Windows-Sicherheit → Firewall- & Netzwerkschutz → Zugriff von App durch Firewall zulassen → Einstellungen ändern genau diese Datei aus (falls sie fehlt: Andere App zulassen). Erlaube nur Privat und nur in einem vertrauenswürdigen Heimnetzwerk. Versuche es im selben WLAN erneut.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

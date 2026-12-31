@@ -12,18 +12,45 @@ FlashNAS を使えば、自宅のパソコンが NAS になります。iPhone �
 
 | 環境 | インストーラー | 追加取得 | 初回合計 | 展開後 |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 を推奨 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 インストールスクリプト · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(推奨)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 展開後のサイズはプログラムのみの目安で、実際の使用量は環境により異なります。
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · App Store での公開手続き中です。** Apple シリコン搭載 Mac 専用です。Intel Mac 版はありません。
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — ディスクイメージを開き、FlashNAS を「アプリケーション」にドラッグします。署名済みで Apple の公証を受けています。
 - **Windows** — 未署名のため、実行前に SHA-256 を確認してください。
 - **Android** — APK を開いて「インストール」をタップします。
+
+サーバーの起動後、同じ家庭内ネットワークでアプリから接続用 QR コード（ダウンロード用ではありません）を読み取り、最初の管理者アカウントを作成します。更新はサーバーの「ソフトウェア更新」または Android アプリ内で確認できます。
+
+<details>
+<summary>Edge でダウンロードがブロックされた、または Windows に警告が表示された場合</summary>
+
+1. このインストーラーには署名がありません。Edge で Ctrl+J を押し、このファイルの警告を確認してください。このリリースのファイルで、ダウンロード数が少ないことだけが警告の理由なら、［その他のオプション］→［保存］→［詳細表示］→［保持する］を選びます。SmartScreen は有効のままにしてください。
+2. ダウンロード先のフォルダーで PowerShell を開き、このチェックを実行してください。結果が `True` 以外の場合、脅威が報告された場合、または管理者がファイルをブロックしている場合は中止してください。
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+確認済みのファイルに対して発行元が不明という警告だけが表示される場合は、［詳細情報］→［実行］を選びます。［実行］が表示される場合に限ります。
+
+[Windows 用インストーラーを再ダウンロード](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Windows でカメラの映像が表示されない場合</summary>
+
+再生を開始します。タスク マネージャーの［詳細］で `go2rtc.exe` を右クリックし、［ファイルの場所を開く］を選びます。Windows セキュリティの［ファイアウォールとネットワーク保護］→［ファイアウォールによるアプリケーションの許可］→［設定の変更］で、先ほど場所を確認したファイルを選びます。一覧にない場合は［別のアプリの許可］から追加します。信頼できるホーム ネットワークでのみ［プライベート］だけを許可し、同じ Wi-Fi で再度お試しください。
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

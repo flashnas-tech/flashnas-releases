@@ -12,18 +12,45 @@ FlashNAS zamienia domowy komputer w serwer NAS. Na iPhonie lub telefonie z Andro
 
 | Urządzenie | Instalator | Dodatkowo | Łącznie | Po rozpakowaniu |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Zalecany system Windows 11 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 skrypt instalacyjny · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(zalecane)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Rozmiar po rozpakowaniu obejmuje tylko pliki programu. Faktyczne użycie dysku może się różnić.
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · Trwa proces publikacji w App Store.** Tylko komputery Mac z układem Apple. Brak wersji dla komputerów Mac z procesorem Intel.
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Otwórz obraz dysku i przeciągnij FlashNAS do folderu Aplikacje. Aplikacja jest podpisana i poświadczona przez Apple.
 - **Windows** — Sprawdź SHA-256 przed uruchomieniem niepodpisanego instalatora.
 - **Android** — Otwórz APK i stuknij Zainstaluj.
+
+Po uruchomieniu serwera w tej samej sieci domowej zeskanuj w aplikacji kod QR połączenia, a nie pobierania. Utwórz pierwsze konto administratora. Sprawdź aktualizacje w sekcji aktualizacji oprogramowania serwera lub w aplikacji na Androida.
+
+<details>
+<summary>Edge zablokował pobieranie lub Windows wyświetlił ostrzeżenie?</summary>
+
+1. Ten instalator nie ma podpisu cyfrowego. W Edge naciśnij Ctrl+J i przeczytaj ostrzeżenie dotyczące pliku. Tylko jeśli plik pochodzi z tego wydania, a ostrzeżenie dotyczy wyłącznie rzadkiego pobierania, wybierz Więcej opcji → Zachowaj → Pokaż więcej → Zachowaj mimo to. Pozostaw filtr SmartScreen włączony.
+2. Otwórz PowerShell w folderze pobierania i uruchom tę weryfikację. Przerwij, jeśli wynik jest inny niż `True`, zgłoszono zagrożenie lub administrator blokuje plik.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+Jeśli po weryfikacji pliku pojawi się tylko ostrzeżenie o nieznanym wydawcy, wybierz Więcej informacji → Uruchom mimo to, o ile ta opcja jest dostępna.
+
+[Pobierz ponownie instalator dla systemu Windows](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Brak obrazu z kamery w systemie Windows?</summary>
+
+Rozpocznij odtwarzanie. W Menedżerze zadań na karcie Szczegóły kliknij prawym przyciskiem myszy `go2rtc.exe` i wybierz Otwórz lokalizację pliku. W aplikacji Zabezpieczenia Windows wybierz Zapora i ochrona sieci → Zezwalaj aplikacji na dostęp przez zaporę → Zmień ustawienia. Wybierz dokładnie ten plik. Jeśli go nie ma, kliknij Zezwalaj na dostęp innej aplikacji. W zaufanej sieci domowej zezwól na dostęp wyłącznie w sieciach prywatnych. Spróbuj ponownie w tej samej sieci Wi-Fi.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

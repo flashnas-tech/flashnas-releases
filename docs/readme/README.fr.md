@@ -12,18 +12,45 @@ FlashNAS transforme votre ordinateur personnel en NAS. Depuis votre iPhone ou vo
 
 | Appareil | Fichier | Compléments | Total à télécharger | Décompressé |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 recommandé | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 script d’installation · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(recommandé)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 La taille décompressée couvre uniquement les fichiers du programme. L’espace occupé varie.
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · Publication sur l’App Store en cours.** Uniquement pour les Mac avec puce Apple. Aucune version pour Mac Intel.
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Ouvrez l’image disque et faites glisser FlashNAS dans Applications. L’app est signée et notariée par Apple.
 - **Windows** — Vérifiez le SHA-256 avant de lancer le programme non signé.
 - **Android** — Ouvrez l’APK et touchez Installer.
+
+Une fois le serveur prêt, sur le même réseau domestique, scannez avec l’application le QR code de connexion et non celui de téléchargement. Créez le premier compte administrateur. Recherchez les mises à jour dans les mises à jour logicielles du serveur ou dans l’application Android.
+
+<details>
+<summary>Edge a bloqué le téléchargement ou Windows affiche un avertissement ?</summary>
+
+1. Ce programme d’installation n’est pas signé. Dans Edge, appuyez sur Ctrl+J et lisez l’avertissement concernant ce fichier. Uniquement si l’avertissement signale un téléchargement inhabituel et que le fichier provient de cette version, choisissez Plus d’options → Conserver → Afficher plus → Conserver quand même. Laissez SmartScreen activé.
+2. Ouvrez PowerShell dans le dossier de téléchargement et lancez cette vérification. Arrêtez-vous si le résultat diffère de `True`, si une menace est signalée ou si votre administrateur bloque le fichier.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+Si le fichier vérifié déclenche uniquement un avertissement concernant un éditeur inconnu, choisissez Informations complémentaires → Exécuter quand même si cette option est disponible.
+
+[Télécharger à nouveau le programme d’installation Windows](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Aucune image de la caméra sous Windows ?</summary>
+
+Lancez la lecture. Dans le Gestionnaire des tâches → Détails, faites un clic droit sur `go2rtc.exe` → Ouvrir l’emplacement du fichier. Dans Sécurité Windows → Pare-feu et protection du réseau → Autoriser une application via le pare-feu → Modifier les paramètres, sélectionnez ce fichier précis (Autoriser une autre application s’il manque). Cochez uniquement Privé, sur un réseau domestique de confiance. Réessayez sur le même réseau Wi-Fi.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

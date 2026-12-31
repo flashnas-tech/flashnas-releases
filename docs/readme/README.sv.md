@@ -12,18 +12,45 @@ FlashNAS gör din hemdator till en NAS. På din iPhone eller Android-telefon kan
 
 | Enhet | Installationsfil | Extra hämtning | Totalt | Uppackat |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 rekommenderas | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installationsskript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(rekommenderas)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Uppackad storlek avser bara programfilerna. Faktisk diskanvändning varierar.
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · Publicering i App Store pågår.** Endast för Mac med Apple-chip. Ingen version för Intel-baserade Mac-datorer.
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Öppna skivavbilden och dra FlashNAS till Program. Appen är signerad och notariserad av Apple.
 - **Windows** — Kontrollera SHA-256 innan du kör det osignerade installationsprogrammet.
 - **Android** — Öppna APK-filen och tryck på Installera.
+
+När servern är klar skannar du QR-koden för anslutning, inte för nedladdning, med appen i samma hemnätverk. Skapa det första administratörskontot. Sök efter uppdateringar under Programuppdateringar på servern eller i Android-appen.
+
+<details>
+<summary>Har Edge blockerat nedladdningen eller visar Windows en varning?</summary>
+
+1. Installationsprogrammet är osignerat. Tryck på Ctrl+J i Edge och läs varningen för filen. Välj Fler alternativ → Behåll → Visa mer → Behåll ändå endast om varningen gäller en ovanlig nedladdning och filen kommer från den här utgåvan. Låt SmartScreen vara aktiverat.
+2. Öppna PowerShell i nedladdningsmappen och kör den här kontrollen. Avbryt om resultatet inte är `True`, om ett hot rapporteras eller om administratören blockerar filen.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+Om den kontrollerade filen bara ger en varning om okänd utgivare väljer du Mer information → Kör ändå, om alternativet finns.
+
+[Ladda ned installationsprogrammet för Windows igen](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Ingen kamerabild i Windows?</summary>
+
+Starta uppspelningen. Högerklicka på `go2rtc.exe` i Aktivitetshanteraren → Information och välj Öppna filsökväg. Gå till Windows-säkerhet → Brandvägg och nätverksskydd → Tillåt en app i brandväggen → Ändra inställningar och välj exakt den filen (Tillåt en annan app om den saknas). Markera endast Privat och bara om du använder ett betrott hemnätverk. Försök igen på samma Wi-Fi-nätverk.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

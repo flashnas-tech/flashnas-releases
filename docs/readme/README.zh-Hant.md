@@ -12,18 +12,45 @@ FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機�
 
 | 平台 | 安裝檔 | 安裝時另行下載 | 首次下載總量 | 解壓後大小 |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · 建議使用 Windows 11 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 安裝指令碼 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(建議)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 解壓後大小僅計算程式檔案，實際磁碟用量依系統與資料而異。
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · App Store 上架中。** 僅支援 Apple 晶片，未提供 Intel Mac 安裝程式。
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — 開啟磁碟映像檔，將 FlashNAS 拖到「應用程式」。程式已簽署並通過 Apple 公證。
 - **Windows** — 安裝程式未簽署，執行前請核對 SHA-256。
 - **Android** — 開啟 APK 並點選「安裝」。
+
+主機服務啟動後，手機連上同一家用網路，用 App 掃描連線碼（不是下載碼），依提示建立首個管理員帳號。主機在「軟體更新」中檢查更新，Android 在 App 內檢查更新。
+
+<details>
+<summary>Microsoft Edge 無法下載，或 Windows 顯示警告？</summary>
+
+1. 此安裝程式尚未簽署。在 Edge 按 Ctrl+J 檢視下載記錄。僅當提示此處的官方檔案不常下載時，選取「其他選項 → 保留 → 顯示更多 → 仍要保留」。請保持 SmartScreen 開啟。
+2. 在下載資料夾開啟 PowerShell 並執行以下命令。若結果不是 `True`、偵測到威脅或系統管理員禁止執行，請停止安裝。
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+核對通過後，若 SmartScreen 僅提示無法辨識應用程式，可選取「其他資訊 → 仍要執行」。若無此選項請停止。
+
+[重新下載 Windows 安裝程式](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Windows 主機新增攝影機後沒有畫面？</summary>
+
+先在手機播放一次。在「工作管理員 → 詳細資料」以滑鼠右鍵按一下 `go2rtc.exe`，開啟檔案位置。到「Windows 安全性 → 防火牆與網路保護 → 允許應用程式通過防火牆 → 變更設定」，核對路徑。清單中沒有時，選取「允許其他應用程式」加入剛找到的檔案。僅在可信任的家用網路勾選「私人」，不要勾選「公用」。手機連到同一網路後重試。
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

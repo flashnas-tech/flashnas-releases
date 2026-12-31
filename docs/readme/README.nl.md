@@ -12,18 +12,45 @@ FlashNAS maakt van je computer thuis een NAS. Op je iPhone of Android-telefoon k
 
 | Apparaat | Installatiebestand | Extra download | Totaal | Uitgepakt |
 | --- | ---: | ---: | ---: | ---: |
-| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 aanbevolen | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installatiescript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(aanbevolen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 De uitgepakte grootte omvat alleen programmabestanden. Het werkelijke schijfgebruik varieert.
 
-**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+**iPhone · Publicatie in de App Store is in behandeling.** Alleen voor Macs met Apple silicon. Geen versie voor Intel-Macs.
+
+[SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
 - **macOS** — Open de schijfkopie en sleep FlashNAS naar Apps. De app is ondertekend en door Apple genotariseerd.
 - **Windows** — Controleer SHA-256 voordat je het niet-ondertekende installatiebestand uitvoert.
 - **Android** — Open de APK en tik op Installeren.
+
+Scan zodra de server klaar is via de app op hetzelfde thuisnetwerk de QR-code voor verbinding, niet die voor downloaden. Maak het eerste beheerdersaccount aan. Controleer op updates via Software-updates op de server of in de Android-app.
+
+<details>
+<summary>Heeft Edge de download geblokkeerd of toont Windows een waarschuwing?</summary>
+
+1. Dit installatieprogramma is niet ondertekend. Druk in Edge op Ctrl+J en lees de waarschuwing voor dit bestand. Kies alleen als de waarschuwing een ongebruikelijke download betreft en het bestand uit deze release komt Meer opties → Behouden → Meer weergeven → Toch behouden. Laat SmartScreen ingeschakeld.
+2. Open PowerShell in de downloadmap en voer deze controle uit. Stop als het resultaat afwijkt van `True`, er een bedreiging wordt gemeld of je beheerder het bestand blokkeert.
+
+```powershell
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\FlashNAS-5.0.7-windows-x64.exe').Hash -eq '9815e4448f71eeac5a2b77cea781eafa609ab46ddaf5078d714c8816ab784e41'
+```
+
+Als het gecontroleerde bestand alleen een waarschuwing over een onbekende uitgever geeft, kies dan Meer informatie → Toch uitvoeren, indien beschikbaar.
+
+[Het Windows-installatieprogramma opnieuw downloaden](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
+
+</details>
+
+<details>
+<summary>Geen camerabeeld in Windows?</summary>
+
+Start het afspelen. Klik in Taakbeheer → Details met de rechtermuisknop op `go2rtc.exe` → Bestandslocatie openen. Selecteer precies dat bestand in Windows-beveiliging → Firewall- en netwerkbeveiliging → Een app toestaan door de firewall → Instellingen wijzigen (kies Een andere app toestaan als het bestand ontbreekt). Vink alleen Particulier aan en doe dat alleen op een vertrouwd thuisnetwerk. Probeer het opnieuw op hetzelfde wifi-netwerk.
+
+</details>
 
 ### Debian 13 (Trixie) · ARM64
 

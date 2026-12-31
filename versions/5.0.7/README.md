@@ -6,10 +6,12 @@
 
 | Device | Installer | Additional setup downloads | Total transfer | Unpacked files |
 | --- | ---: | ---: | ---: | ---: |
-| Mac with Apple silicon | 32.38 MB | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 | 21.61 MB | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+ · Apple silicon only | 32.38 MB | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 recommended | 21.61 MB | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | 42 KB script + 31.07 MB installer | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
-| Android ARM64 | 29.50 MB APK | — | **29.50 MB** | 71.28 MB |
+| Android 8.0+ · ARM64 | 29.50 MB APK | — | **29.50 MB** | 71.28 MB |
+
+iPhone · App Store release in progress. No Intel Mac build is available.
 
 Transfers count the installation files once, excluding metadata and retries. Unpacked sizes sum the matching 5.0.7 server and required component ZIP contents, or the APK contents on Android. They estimate program files only. Disk usage varies with the installer, system libraries, filesystem, caches and your data. On Debian allow more than 2 GiB free under `/var/lib` plus staging space under `/var/tmp`.
 
@@ -53,8 +55,7 @@ The table shows download sizes. Count shared dependencies only once. For example
 
 ## Verify the files
 
-- [Windows and Debian SHA-256](SHA256SUMS)
-- [Mac, Android and Android source SHA-256](SHA256SUMS-macOS-Android)
+- [SHA-256 for all five downloads and the Android source archive](SHA256SUMS-all.txt)
 - [Android source archive](flashnas-mobile-5.0.7-source.zip) · [Matching Mobile commit](https://github.com/flashnas-tech/flashnas-mobile/tree/d694fdce5646498754b294b914d7104bd5b50dee) · [Build instructions](https://github.com/flashnas-tech/flashnas-mobile/blob/android-v5.0.7/client/README.md)
 - [Modified go2rtc source and patches](../../components/go2rtc/1.9.14.5/)
 

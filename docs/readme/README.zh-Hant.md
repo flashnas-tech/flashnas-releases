@@ -53,19 +53,20 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 | 影片處理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 照片中繼資料 · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 圖片轉換 | sips | ImageMagick · 12.29 MB | APT |
-| 授權 | 0.09 MB | 0.64 MB | 已包含 |
+| 第三方授權文件 | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac 和 Windows 首次安裝時會下載授權文件，Debian 安裝檔已包含文件。三個平台都會在更新 FlashNAS 時視需要補齊或更新。
 
 ### 按需下載
 
 | 功能 | 元件 | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | 檔案同步 | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| 攝影機即時影像 | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| 攝影機錄影 | NVR | 40 KB | 40 KB | 40 KB |
+| 攝影機即時影像與錄影 | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | 執行遠端下載 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 遠端存取 / P2P 直連 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-共用元件只下載一次。攝影機錄影需要 Hub、go2rtc 和 NVR。
+共用元件只下載一次。攝影機錄影需要 Hub、go2rtc 和 FlashNAS Camera Management。
 
 ## 功能說明
 

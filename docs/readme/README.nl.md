@@ -53,19 +53,20 @@ Het script downloadt het pakket indien nodig en controleert het. Beide methoden 
 | Videoverwerking · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Fotometadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Beeldconversie | sips | ImageMagick · 12.29 MB | APT |
-| Licentie | 0.09 MB | 0.64 MB | Inbegrepen |
+| Licenties van derden | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac en Windows downloaden de licentieteksten tijdens de installatie. Debian levert ze mee. FlashNAS werkt ze zo nodig op alle drie de systemen bij.
 
 ### Downloads op aanvraag
 
 | Functie | Onderdeel | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | Bestanden synchroniseren | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| Live camerabeeld | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| Cameraopnamen | NVR | 40 KB | 40 KB | 40 KB |
+| Live camerabeelden en opnames | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Downloads op afstand uitvoeren | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Toegang op afstand / directe P2P-verbinding | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-Gedeelde onderdelen worden één keer gedownload. Voor opnamen zijn Hub, go2rtc en NVR nodig.
+Gedeelde onderdelen worden één keer gedownload. Voor opnamen zijn Hub, go2rtc en FlashNAS Camera Management nodig.
 
 ## Functies
 

@@ -53,19 +53,20 @@ Betik gerekirse kurulum dosyasını indirir ve doğrular. İki yöntem de APT ku
 | Video işleme · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Fotoğraf meta verileri · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Görüntü dönüştürme | sips | ImageMagick · 12.29 MB | APT |
-| Lisans | 0.09 MB | 0.64 MB | Dahil |
+| Üçüncü taraf lisansları | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac ve Windows lisansları kurulumda indirir. Debian kurulum paketinde bu belgeler bulunur. FlashNAS gerektiğinde üç sistemde de belgeleri günceller.
 
 ### İsteğe bağlı indirmeler
 
 | Özellik | Bileşen | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | Dosya eşitleme | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| Canlı kamera görüntüsü | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| Kamera kaydı | NVR | 40 KB | 40 KB | 40 KB |
+| Canlı kamera görüntüsü ve kayıt | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Uzaktan indirme işlemlerini yürütme | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Uzaktan erişim / doğrudan P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-Ortak bileşenler bir kez indirilir. Kayıt için Hub, go2rtc ve NVR gerekir.
+Ortak bileşenler bir kez indirilir. Kayıt için Hub, go2rtc ve FlashNAS Camera Management gerekir.
 
 ## Özellikler
 

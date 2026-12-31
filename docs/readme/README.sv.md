@@ -53,19 +53,20 @@ Skriptet hämtar installationsfilen vid behov och verifierar den. Båda metodern
 | Videobearbetning · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Fotometadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Bildkonvertering | sips | ImageMagick · 12.29 MB | APT |
-| Licens | 0.09 MB | 0.64 MB | Ingår |
+| Tredjepartslicenser | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac och Windows hämtar licenstexterna vid installationen. I Debian ingår de i installationsfilen. FlashNAS uppdaterar dem vid behov på alla tre systemen.
 
 ### Hämtas vid behov
 
 | Funktion | Komponent | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | Filsynkronisering | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| Direktvideo | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| Kamerainspelning | NVR | 40 KB | 40 KB | 40 KB |
+| Direktbild och inspelning från kameror | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Utföra nedladdningar på distans | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Fjärråtkomst / direkt P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-Delade komponenter hämtas en gång. Inspelning kräver Hub, go2rtc och NVR.
+Delade komponenter hämtas en gång. Inspelning kräver Hub, go2rtc och FlashNAS Camera Management.
 
 ## Funktioner
 

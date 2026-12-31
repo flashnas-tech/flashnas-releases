@@ -53,19 +53,20 @@ Le script télécharge le paquet si nécessaire et le vérifie. Les deux méthod
 | Traitement vidéo · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Métadonnées des photos · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Conversion des images | sips | ImageMagick · 12.29 MB | APT |
-| Licence | 0.09 MB | 0.64 MB | Inclus |
+| Licences tierces | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac et Windows téléchargent les notices à l’installation. Debian les inclut dans le paquet. FlashNAS les actualise si nécessaire sur les trois systèmes.
 
 ### Téléchargements à la demande
 
 | Fonction | Composant | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | Synchronisation de fichiers | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| Caméras en direct | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| Enregistrement vidéo | NVR | 40 KB | 40 KB | 40 KB |
+| Vidéo en direct et enregistrement | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Exécution des téléchargements à distance | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Accès à distance / P2P direct | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-Les composants partagés sont téléchargés une seule fois. L’enregistrement nécessite Hub, go2rtc et NVR.
+Les composants partagés sont téléchargés une seule fois. L’enregistrement nécessite Hub, go2rtc et FlashNAS Camera Management.
 
 ## Fonctionnalités
 

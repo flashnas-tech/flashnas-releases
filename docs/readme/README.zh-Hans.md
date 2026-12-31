@@ -53,19 +53,20 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 | 视频处理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 照片元数据 · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 图片转换 | sips | ImageMagick · 12.29 MB | APT |
-| 许可 | 0.09 MB | 0.64 MB | 已包含 |
+| 第三方许可资料 | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac 和 Windows 首装时自动下载许可资料。Debian 安装包已含这份资料。三端都会在更新 FlashNAS 时按需补齐或更新。
 
 ### 按需下载
 
 | 功能 | 组件 | macOS | Windows | Debian |
 | --- | --- | ---: | ---: | ---: |
 | 文件同步 | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| 摄像头直播 | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| 摄像头录像 | NVR | 40 KB | 40 KB | 40 KB |
+| 摄像头实时画面与录制 | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | 执行远程下载 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 远程访问 / P2P 直连 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-共用组件只需下载一次。摄像头录像需要 Hub、go2rtc 和 NVR，Debian 全新安装后启用录像约需再下载 13.80 MB。
+FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责视频流。表中列出两者合计下载量，已安装且版本匹配的组件不会重复下载。
 
 ## 功能说明
 

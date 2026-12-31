@@ -25,7 +25,9 @@ Transfers count the installation files once, excluding metadata and retries. Unp
 | Video processing and inspection · FFmpeg and FFprobe | 20.29 MB | 62.41 MB | APT |
 | Photo metadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Image conversion | System sips | ImageMagick 12.29 MB | APT |
-| License notices | 0.09 MB | 0.64 MB | Included |
+| Third-party notices | 0.09 MB | 0.64 MB | 35 KB · .run |
+
+Mac and Windows download these notices during setup. Debian includes them in the installer. All three systems update them with FlashNAS when needed.
 
 Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component details](../../components/README.md#windows-image-processing). Debian checks `ffmpeg`, `imagemagick`, `imagemagick-7.q16` and `libimage-exiftool-perl`. APT transfer sizes depend on existing packages and dependencies.
 
@@ -35,12 +37,11 @@ Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component de
 | --- | --- | ---: | ---: | ---: |
 | Photo backup, albums, file browsing, SMB and WebDAV | Included in base setup | — | — | — |
 | Sync folders | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
-| View camera streams | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
-| Record cameras | NVR app, uses go2rtc | 40 KB | 40 KB | 40 KB |
+| Live camera view and recording | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Start downloads on your server | Gopeed + remote downloader app | 39.81 MB | 40.39 MB | 38.80 MB |
 | Peer-to-peer access | Tailcat | 7.06 MB | 7.67 MB | [7.08 MB from Tailscale](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) |
 
-Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and NVR. Hub is already installed. Third-party tunnels are separate and vary by provider.
+Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and FlashNAS Camera Management. Hub is already installed. Third-party tunnels are separate and vary by provider.
 
 ## Verify the files
 

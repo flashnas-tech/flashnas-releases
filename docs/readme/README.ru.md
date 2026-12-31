@@ -8,7 +8,7 @@ FlashNAS превращает домашний компьютер в сетев�
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <strong>Русский</strong> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Загрузка и установка · 5.0.7
+## Загрузка и установка · v5.0.7
 
 | Устройство | Установщик | Дополнительно | Всего | После распаковки |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac и Windows загружают уведомления при установк
 | Прямой эфир и запись с камер | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Выполнение удалённых загрузок | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Удалённый доступ / прямое P2P-соединение | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Удалённый доступ | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Удалённый доступ | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Удалённый доступ | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Для Cloudflare Tunnel настройте домен и туннель в своей учётной записи Cloudflare, затем введите токен туннеля в FlashNAS.
 
 Общие компоненты загружаются один раз.
 

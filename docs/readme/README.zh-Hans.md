@@ -8,7 +8,7 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 <p align="center"><a href="../../README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## 下载与安装 · 5.0.7
+## 下载与安装 · v5.0.7
 
 | 平台 | 安装文件 | 首装补件 | 首次下载总量 | 解包体积 |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac 和 Windows 首装时自动下载许可资料。Debian 安装包已含这份
 | 摄像头实时画面与录制 | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | 执行远程下载 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 远程访问 / P2P 直连 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| 远程访问 | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| 远程访问 | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| 远程访问 | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+使用 Cloudflare Tunnel 时，请先在自己的 Cloudflare 账户中配置域名和隧道，再将隧道令牌填入 FlashNAS。
 
 FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责视频流。表中列出两者合计下载量，已安装且版本匹配的组件不会重复下载。
 

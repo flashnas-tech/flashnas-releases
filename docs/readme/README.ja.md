@@ -8,7 +8,7 @@ FlashNAS を使えば、自宅のパソコンが NAS になります。iPhone �
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <strong>日本語</strong> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## ダウンロードとインストール · 5.0.7
+## ダウンロードとインストール · v5.0.7
 
 | 環境 | インストーラー | 追加取得 | 初回合計 | 展開後 |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac と Windows はインストール時に取得し、Debian はインストー
 | カメラのライブ映像と録画 | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | リモートダウンロードの実行 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | リモートアクセス / P2P 直接接続 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| リモートアクセス | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| リモートアクセス | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| リモートアクセス | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Cloudflare Tunnel を使うには、ご自身の Cloudflare アカウントでドメインとトンネルを設定し、トンネルトークンを FlashNAS に入力してください。
 
 共通の部品は一度だけ取得します。
 

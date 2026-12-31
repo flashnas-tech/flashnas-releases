@@ -8,7 +8,7 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <strong>한국어</strong> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## 다운로드 및 설치 · 5.0.7
+## 다운로드 및 설치 · v5.0.7
 
 | 기기 | 설치 파일 | 추가 다운로드 | 첫 다운로드 합계 | 압축 해제 후 |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac과 Windows에서는 설치 중에 다운로드하며 Debian 설치 파일에
 | 카메라 실시간 영상 및 녹화 | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | 원격 다운로드 실행 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 원격 접속 / P2P 직접 연결 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| 원격 접속 | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| 원격 접속 | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| 원격 접속 | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Cloudflare Tunnel을 사용하려면 본인의 Cloudflare 계정에서 도메인과 터널을 설정한 후 FlashNAS에 터널 토큰을 입력하세요.
 
 공유 구성 요소는 한 번만 다운로드합니다.
 

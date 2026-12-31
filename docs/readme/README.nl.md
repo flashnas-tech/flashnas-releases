@@ -8,7 +8,7 @@ FlashNAS maakt van je computer thuis een NAS. Op je iPhone of Android-telefoon k
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <strong>Nederlands</strong> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Downloaden en installeren · 5.0.7
+## Downloaden en installeren · v5.0.7
 
 | Apparaat | Installatiebestand | Extra download | Totaal | Uitgepakt |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac en Windows downloaden de licentieteksten tijdens de installatie. Debian leve
 | Live camerabeelden en opnames | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Downloads op afstand uitvoeren | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Toegang op afstand / directe P2P-verbinding | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Toegang op afstand | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Toegang op afstand | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Toegang op afstand | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Stel voor Cloudflare Tunnel het domein en de tunnel in je eigen Cloudflare-account in en voer daarna het tunneltoken in FlashNAS in.
 
 Gedeelde onderdelen worden één keer gedownload.
 

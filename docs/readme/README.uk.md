@@ -8,7 +8,7 @@ FlashNAS перетворює домашній комп’ютер на мере
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <strong>Українська</strong></p>
 
-## Завантаження й установлення · 5.0.7
+## Завантаження й установлення · v5.0.7
 
 | Пристрій | Інсталятор | Додатково | Загалом | Після розпакування |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac і Windows завантажують повідомлення під час �
 | Відео з камер наживо та запис | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Виконання віддалених завантажень | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Віддалений доступ / пряме з’єднання P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Віддалений доступ | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Віддалений доступ | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Віддалений доступ | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Для Cloudflare Tunnel налаштуйте домен і тунель у власному обліковому записі Cloudflare, а потім введіть токен тунелю у FlashNAS.
 
 Спільні компоненти завантажуються один раз.
 

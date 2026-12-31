@@ -1,4 +1,4 @@
-# FlashNAS 5.0.7
+# FlashNAS v5.0.7
 
 [Installers](https://github.com/flashnas-tech/flashnas-releases/releases/tag/v5.0.7) · [Debian setup](../../docs/debian-arm64.md) · [Components, licenses and sources](../../components/README.md)
 
@@ -35,8 +35,13 @@ Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component de
 | Live camera view and recording | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Start downloads on your server | Gopeed + remote downloader app | 39.81 MB | 40.39 MB | 38.80 MB |
 | Peer-to-peer access | Tailcat | 7.06 MB | 7.67 MB | [7.08 MB from Tailscale](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) |
+| Remote access | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Remote access | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Remote access | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and FlashNAS Camera Management. Third-party tunnels are separate and vary by provider.
+For Cloudflare Tunnel, configure your domain and tunnel in your own Cloudflare account, then enter the tunnel token in FlashNAS.
+
+The table shows download sizes. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and FlashNAS Camera Management.
 
 ## Verify the files
 

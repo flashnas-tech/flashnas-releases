@@ -8,7 +8,7 @@ FlashNAS gör din hemdator till en NAS. På din iPhone eller Android-telefon kan
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <strong>Svenska</strong> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Hämta och installera · 5.0.7
+## Hämta och installera · v5.0.7
 
 | Enhet | Installationsfil | Extra hämtning | Totalt | Uppackat |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac och Windows hämtar licenstexterna vid installationen. I Debian ingår de i 
 | Direktbild och inspelning från kameror | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Utföra nedladdningar på distans | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Fjärråtkomst / direkt P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Fjärråtkomst | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Fjärråtkomst | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Fjärråtkomst | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+För Cloudflare Tunnel behöver du konfigurera domänen och tunneln i ditt eget Cloudflare-konto och sedan ange tunnelns token i FlashNAS.
 
 Delade komponenter hämtas en gång.
 

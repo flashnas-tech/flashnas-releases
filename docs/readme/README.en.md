@@ -8,7 +8,7 @@ FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone t
 
 <p align="center"><strong>English</strong> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Download and install · 5.0.7
+## Download and install · v5.0.7
 
 | Device | Installer | Setup downloads | Total download | Unpacked |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac and Windows download these notices during setup. Debian includes them in the
 | Live camera feeds and recording | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Run remote downloads | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Remote access / Direct P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Remote access | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Remote access | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Remote access | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+For Cloudflare Tunnel, configure your domain and tunnel in your own Cloudflare account, then enter the tunnel token in FlashNAS.
 
 FlashNAS Camera Management controls cameras and schedules recordings. go2rtc handles the video streams. The table counts both downloads together. FlashNAS reuses matching components already installed.
 

@@ -8,7 +8,7 @@ FlashNAS macht deinen Computer zu Hause zum NAS. Auf deinem iPhone oder Android-
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <strong>Deutsch</strong> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Download und Installation · 5.0.7
+## Download und Installation · v5.0.7
 
 | Gerät | Installationsdatei | Zusätzlich | Gesamt | Entpackt |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac und Windows laden die Hinweise bei der Einrichtung. Bei Debian liegen sie im
 | Livebild und Kameraaufzeichnung | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Downloads auf dem NAS ausführen | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Fernzugriff / direkte P2P-Verbindung | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Fernzugriff | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Fernzugriff | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Fernzugriff | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Richte für Cloudflare Tunnel die Domain und den Tunnel in deinem eigenen Cloudflare-Konto ein und gib dann das Tunnel-Token in FlashNAS ein.
 
 Gemeinsame Komponenten werden nur einmal geladen.
 

@@ -8,7 +8,7 @@ FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <strong>Türkçe</strong> · <a href="README.uk.md">Українська</a></p>
 
-## İndirme ve kurulum · 5.0.7
+## İndirme ve kurulum · v5.0.7
 
 | Cihaz | Kurulum dosyası | Ek indirme | Toplam | Açılmış boyut |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac ve Windows lisansları kurulumda indirir. Debian kurulum paketinde bu belgel
 | Canlı kamera görüntüsü ve kayıt | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Uzaktan indirme işlemlerini yürütme | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Uzaktan erişim / doğrudan P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Uzaktan erişim | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Uzaktan erişim | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Uzaktan erişim | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Cloudflare Tunnel için kendi Cloudflare hesabınızda alan adını ve tüneli yapılandırın, ardından tünel belirtecini FlashNAS’e girin.
 
 Ortak bileşenler bir kez indirilir.
 

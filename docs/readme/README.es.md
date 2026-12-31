@@ -8,7 +8,7 @@ FlashNAS convierte el ordenador de casa en un NAS. Desde tu iPhone o teléfono A
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <strong>Español</strong> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
 
-## Descarga e instalación · 5.0.7
+## Descarga e instalación · v5.0.7
 
 | Dispositivo | Instalador | Descarga adicional | Descarga total | Descomprimido |
 | --- | ---: | ---: | ---: | ---: |
@@ -62,6 +62,11 @@ Mac y Windows descargan los avisos durante la instalación. Debian los incluye e
 | Vídeo en directo y grabación | go2rtc + FlashNAS Camera Management | 7.11 MB | 7.73 MB | 13.80 MB |
 | Ejecución de descargas remotas | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Acceso remoto / P2P directo | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+| Acceso remoto | [ZeroNews](https://zeronews.cc/download) | 7.20 MB | 7.85 MB | 19.15 MB |
+| Acceso remoto | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
+| Acceso remoto | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
+
+Para usar Cloudflare Tunnel, configura el dominio y el túnel en tu propia cuenta de Cloudflare e introduce el token del túnel en FlashNAS.
 
 Los componentes compartidos se descargan una sola vez.
 

@@ -37,7 +37,7 @@ Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component de
 | View camera streams | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
 | Record cameras | NVR app, uses go2rtc | 40 KB | 40 KB | 40 KB |
 | Start downloads on your server | Gopeed + remote downloader app | 39.81 MB | 40.39 MB | 38.80 MB |
-| Peer-to-peer access | Tailcat | 7.06 MB | 7.67 MB | [Upstream](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) |
+| Peer-to-peer access | Tailcat | 7.06 MB | 7.67 MB | [7.08 MB from Tailscale](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) |
 
 Optional sizes are compressed downloads. Count shared dependencies only once. For example, camera recording on a fresh Debian host needs Hub, go2rtc and the NVR app, about 36.69 MB together. Third-party tunnels are separate and vary by provider.
 

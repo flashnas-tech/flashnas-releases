@@ -14,12 +14,10 @@ FlashNAS を使えば、自宅のパソコンが NAS になります。iPhone �
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-FlashNAS Hub はすべてのサーバーに必須で、自動的にインストールされます。Debian ではローカルインストールでも初期設定時に Hub をダウンロードします。
-
-Mac と Windows はインストール時に必要なファイルを取得します。展開後のサイズはプログラムのみの目安で、実際の使用量は環境により異なります。
+展開後のサイズはプログラムのみの目安で、実際の使用量は環境により異なります。
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -45,11 +43,10 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 
 **APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
 
-### 初回に必要なコンポーネント
+### メディアツールと第三者のライセンス情報
 
 | コンポーネント | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | 動画処理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 写真のメタデータ · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 画像変換 | sips | ImageMagick · 12.29 MB | APT |
@@ -66,7 +63,7 @@ Mac と Windows はインストール時に取得し、Debian はインストー
 | リモートダウンロードの実行 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | リモートアクセス / P2P 直接接続 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-共通の部品は一度だけ取得します。録画には Hub、go2rtc、FlashNAS Camera Management が必要です。
+共通の部品は一度だけ取得します。
 
 ## 機能
 

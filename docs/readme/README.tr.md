@@ -14,12 +14,10 @@ FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-FlashNAS Hub üç sunucu platformunda da gereklidir ve otomatik kurulur. Debian yerel kurulumda bile ilk yapılandırma sırasında Hub’ı indirir.
-
-Mac ve Windows gerekli bileşenleri kurulum sırasında indirir. Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanımı değişebilir.
+Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanımı değişebilir.
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -45,11 +43,10 @@ Betik gerekirse kurulum dosyasını indirir ve doğrular. İki yöntem de APT ku
 
 **APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
 
-### Gerekli bileşenler
+### Medya araçları ve üçüncü taraf lisansları
 
 | Bileşen | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | Video işleme · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Fotoğraf meta verileri · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Görüntü dönüştürme | sips | ImageMagick · 12.29 MB | APT |
@@ -66,7 +63,7 @@ Mac ve Windows lisansları kurulumda indirir. Debian kurulum paketinde bu belgel
 | Uzaktan indirme işlemlerini yürütme | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | Uzaktan erişim / doğrudan P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-Ortak bileşenler bir kez indirilir. Kayıt için Hub, go2rtc ve FlashNAS Camera Management gerekir.
+Ortak bileşenler bir kez indirilir.
 
 ## Özellikler
 

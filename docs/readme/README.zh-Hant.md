@@ -14,12 +14,10 @@ FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機�
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-FlashNAS Hub 是三個主機平台的必要元件，由系統自動安裝。Debian 即使使用本機安裝檔，首次設定時仍須連網下載 Hub。
-
-Mac 和 Windows 安裝時會下載必要元件。解壓後大小僅計算程式檔案，實際磁碟用量依系統與資料而異。
+解壓後大小僅計算程式檔案，實際磁碟用量依系統與資料而異。
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -45,11 +43,10 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 
 **APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
 
-### 首次安裝的元件
+### 媒體工具與第三方授權文件
 
 | 元件 | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | 影片處理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 照片中繼資料 · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 圖片轉換 | sips | ImageMagick · 12.29 MB | APT |
@@ -66,7 +63,7 @@ Mac 和 Windows 首次安裝時會下載授權文件，Debian 安裝檔已包含
 | 執行遠端下載 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 遠端存取 / P2P 直連 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-共用元件只下載一次。攝影機錄影需要 Hub、go2rtc 和 FlashNAS Camera Management。
+共用元件只下載一次。
 
 ## 功能說明
 

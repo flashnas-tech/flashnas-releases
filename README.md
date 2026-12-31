@@ -14,12 +14,10 @@ FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone t
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-FlashNAS Hub is required on all three server platforms. Setup downloads it automatically. On Debian, this happens during first setup even with a local installer.
-
-Mac and Windows fetch the required components during setup. Unpacked package sizes estimate program files only. Actual disk use varies.
+Unpacked package sizes estimate program files only. Actual disk use varies.
 
 **SHA-256** · [Windows / Debian](versions/5.0.7/SHA256SUMS) · [macOS / Android](versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -45,11 +43,10 @@ On Debian, the online script downloads and verifies the installer from `download
 
 **APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
 
-### Required components
+### Media tools and third-party notices
 
 | Component | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | Video processing · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | Photo metadata · ExifTool | 8.98 MB | 10.90 MB | APT |
 | Image conversion | sips | ImageMagick · 12.29 MB | APT |

@@ -14,12 +14,10 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | Hub · 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
-FlashNAS Hub는 세 서버 플랫폼 모두에 필요한 구성 요소로 자동 설치됩니다. Debian에서는 로컬 설치 파일을 사용해도 초기 설정 시 Hub를 다운로드합니다.
-
-Mac과 Windows는 설치 시 필수 구성 요소를 다운로드합니다. 압축 해제 크기는 프로그램 파일 기준이며 실제 사용량은 환경에 따라 다릅니다.
+압축 해제 크기는 프로그램 파일 기준이며 실제 사용량은 환경에 따라 다릅니다.
 
 **SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
 
@@ -45,11 +43,10 @@ sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 
 **APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
 
-### 필수 구성 요소
+### 미디어 도구 및 타사 라이선스 고지
 
 | 구성 요소 | macOS | Windows | Debian |
 | --- | ---: | ---: | ---: |
-| FlashNAS Hub | 18.99 MB | 19.04 MB | 22.89 MB |
 | 동영상 처리 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
 | 사진 메타데이터 · ExifTool | 8.98 MB | 10.90 MB | APT |
 | 이미지 변환 | sips | ImageMagick · 12.29 MB | APT |
@@ -66,7 +63,7 @@ Mac과 Windows에서는 설치 중에 다운로드하며 Debian 설치 파일에
 | 원격 다운로드 실행 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
 | 원격 접속 / P2P 직접 연결 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
 
-공유 구성 요소는 한 번만 다운로드합니다. 녹화에는 Hub, go2rtc, FlashNAS Camera Management이 필요합니다.
+공유 구성 요소는 한 번만 다운로드합니다.
 
 ## 기능
 

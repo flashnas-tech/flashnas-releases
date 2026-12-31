@@ -12,14 +12,13 @@ FlashNAS превращает домашний компьютер в сетев�
 
 | Устройство | Установщик | Дополнительно | Всего | После распаковки |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Рекомендуется Windows 11 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Только для Mac с чипом Apple. Версии для Mac с процессором Intel нет. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Рекомендуется Windows 11<br>Совместимость с Windows 10 не подтверждена | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 скрипт установки · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(рекомендуется)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **Идёт подготовка к публикации в App Store.** | — | — | — |
 
 Размер после распаковки учитывает только файлы программы. Реальный объём на диске может отличаться.
-
-**iPhone · Идёт подготовка к публикации в App Store.** Только для Mac с чипом Apple. Версии для Mac с процессором Intel нет.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ FlashNAS превращает домашний компьютер в сетев�
 
 После запуска сервера подключите телефон к той же домашней сети и отсканируйте в приложении QR-код подключения, а не загрузки. Создайте первую учётную запись администратора. Проверьте обновления в разделе обновлений ПО сервера или в приложении Android.
 
-<details>
-<summary>Edge заблокировал скачивание или Windows показала предупреждение?</summary>
+### Edge заблокировал скачивание или Windows показала предупреждение?
 
 1. У этого установщика нет цифровой подписи. В Edge нажмите Ctrl+J и прочтите предупреждение для этого файла. Только если файл скачан из этого выпуска и предупреждение касается лишь того, что его редко скачивают, выберите «Другие параметры» → «Сохранить» → «Показать больше» → «Всё равно сохранить». Оставьте SmartScreen включённым.
 2. Откройте PowerShell в папке загрузки и выполните эту проверку. Остановитесь, если результат отличается от `True`, обнаружена угроза или администратор блокирует файл.
@@ -43,14 +41,9 @@ FlashNAS превращает домашний компьютер в сетев�
 
 [Скачать установщик для Windows ещё раз](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>В Windows нет изображения с камеры?</summary>
+### В Windows нет изображения с камеры?
 
 Запустите воспроизведение. В диспетчере задач откройте вкладку «Подробности», нажмите правой кнопкой на `go2rtc.exe` и выберите «Открыть расположение файла». В приложении «Безопасность Windows» откройте «Брандмауэр и защита сети» → «Разрешить работу с приложением через брандмауэр» → «Изменить параметры». Выберите именно этот файл. Если его нет в списке, нажмите «Разрешить другое приложение». В доверенной домашней сети разрешите доступ только для частных сетей. Повторите попытку в той же сети Wi-Fi.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ Mac и Windows загружают уведомления при установк
 
 **△ P2P** Приложение сначала проверяет локальную сеть, затем Tailcat, если он включён. Tailcat предпочитает прямое P2P-соединение и может передавать зашифрованный трафик через общедоступный сервер DERP. При необходимости приложение автоматически переключается на другие настроенные маршруты. NAS должен быть в сети. Когда администратор включит P2P, войдите один раз через домашний Wi-Fi или импортируйте полный код подключения из надёжного источника. Для прямого доступа по IPv6 обе сети должны быть доступны друг другу.
 
-## Компонент · Источник · Лицензия
+<details>
+<summary>Компонент · Источник · Лицензия</summary>
 
 | Компонент | Источник | Лицензия |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ Mac и Windows загружают уведомления при установк
 | ZeroNews 4.1.6 | [Официальная загрузка · zeronews.cc](https://zeronews.cc/download) | [Коммерческое ПО · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [Официальная загрузка · bin.ngrok.com](https://ngrok.com/download) | [Коммерческое ПО · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

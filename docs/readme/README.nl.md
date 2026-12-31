@@ -12,14 +12,13 @@ FlashNAS maakt van je computer thuis een NAS. Op je iPhone of Android-telefoon k
 
 | Apparaat | Installatiebestand | Extra download | Totaal | Uitgepakt |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Windows 11 aanbevolen | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Alleen voor Macs met Apple silicon. Geen versie voor Intel-Macs. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 aanbevolen<br>Compatibiliteit met Windows 10 niet bevestigd | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installatiescript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(aanbevolen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **Publicatie in de App Store is in behandeling.** | — | — | — |
 
 De uitgepakte grootte omvat alleen programmabestanden. Het werkelijke schijfgebruik varieert.
-
-**iPhone · Publicatie in de App Store is in behandeling.** Alleen voor Macs met Apple silicon. Geen versie voor Intel-Macs.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ De uitgepakte grootte omvat alleen programmabestanden. Het werkelijke schijfgebr
 
 Scan zodra de server klaar is via de app op hetzelfde thuisnetwerk de QR-code voor verbinding, niet die voor downloaden. Maak het eerste beheerdersaccount aan. Controleer op updates via Software-updates op de server of in de Android-app.
 
-<details>
-<summary>Heeft Edge de download geblokkeerd of toont Windows een waarschuwing?</summary>
+### Heeft Edge de download geblokkeerd of toont Windows een waarschuwing?
 
 1. Dit installatieprogramma is niet ondertekend. Druk in Edge op Ctrl+J en lees de waarschuwing voor dit bestand. Kies alleen als de waarschuwing een ongebruikelijke download betreft en het bestand uit deze release komt Meer opties → Behouden → Meer weergeven → Toch behouden. Laat SmartScreen ingeschakeld.
 2. Open PowerShell in de downloadmap en voer deze controle uit. Stop als het resultaat afwijkt van `True`, er een bedreiging wordt gemeld of je beheerder het bestand blokkeert.
@@ -43,14 +41,9 @@ Als het gecontroleerde bestand alleen een waarschuwing over een onbekende uitgev
 
 [Het Windows-installatieprogramma opnieuw downloaden](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>Geen camerabeeld in Windows?</summary>
+### Geen camerabeeld in Windows?
 
 Start het afspelen. Klik in Taakbeheer → Details met de rechtermuisknop op `go2rtc.exe` → Bestandslocatie openen. Selecteer precies dat bestand in Windows-beveiliging → Firewall- en netwerkbeveiliging → Een app toestaan door de firewall → Instellingen wijzigen (kies Een andere app toestaan als het bestand ontbreekt). Vink alleen Particulier aan en doe dat alleen op een vertrouwd thuisnetwerk. Probeer het opnieuw op hetzelfde wifi-netwerk.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ Gedeelde onderdelen worden één keer gedownload.
 
 **△ P2P** De app probeert eerst je lokale netwerk en daarna Tailcat als je dat hebt ingeschakeld. Tailcat geeft voorrang aan een directe P2P-verbinding en kan versleuteld verkeer doorsturen via een openbare DERP-server. Zo nodig schakelt de app automatisch over op andere ingestelde routes. Houd de NAS online. Zodra een beheerder P2P inschakelt, meld je je één keer aan via je wifi thuis of importeer je een volledige verbindingscode van een vertrouwde bron. Voor direct IPv6 moeten de netwerken elkaar kunnen bereiken.
 
-## Onderdeel · Herkomst · Licentie
+<details>
+<summary>Onderdeel · Herkomst · Licentie</summary>
 
 | Onderdeel | Herkomst | Licentie |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ Gedeelde onderdelen worden één keer gedownload.
 | ZeroNews 4.1.6 | [Officiële download · zeronews.cc](https://zeronews.cc/download) | [Commercieel · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [Officiële download · bin.ngrok.com](https://ngrok.com/download) | [Commercieel · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

@@ -12,14 +12,13 @@ FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone t
 
 | Device | Installer | Setup downloads | Total download | Unpacked |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Windows 11 recommended | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Apple silicon only. No Intel Mac build. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 recommended<br>Windows 10 compatibility unconfirmed | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installation script · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(recommended)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **App Store release in progress.** | — | — | — |
 
 Unpacked package sizes estimate program files only. Actual disk use varies.
-
-**iPhone · App Store release in progress.** Apple silicon only. No Intel Mac build.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ Unpacked package sizes estimate program files only. Actual disk use varies.
 
 Start the server and wait for it to be ready. On the same home network, use the app to scan the connection QR code, not the download code. Create the first administrator account. To update, open Software updates on the server or check for updates in the Android app.
 
-<details>
-<summary>Edge blocked the download or Windows showed a warning?</summary>
+### Edge blocked the download or Windows showed a warning?
 
 1. This installer is unsigned. In Edge, press Ctrl+J to review the warning. Only if Edge says this official file is uncommon, choose More options → Keep → Show more → Keep anyway. Leave SmartScreen on.
 2. Open PowerShell in the download folder. Run this check. Stop if the result is not `True`, a threat is reported, or your administrator blocks the file.
@@ -43,14 +41,9 @@ If SmartScreen only says the verified app is unrecognized, choose More info → 
 
 [Download the Windows installer again](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>No camera picture on Windows?</summary>
+### No camera picture on Windows?
 
 Start playback. In Task Manager → Details, right-click `go2rtc.exe` → Open file location. In Windows Security → Firewall & network protection → Allow an app through firewall → Change settings, select that exact file (Allow another app if missing). Allow Private only on a trusted home network. Retry on the same Wi-Fi.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ FlashNAS Camera Management controls cameras and schedules recordings. go2rtc han
 
 **△ P2P** The app tries your local network first, then Tailcat if enabled. Tailcat tries direct P2P and may relay encrypted traffic through a public DERP server. If needed, the app automatically switches to other routes you’ve set up. Keep the NAS online. After an admin enables P2P, sign in once on home Wi-Fi or import a complete connection code from a trusted source. Direct IPv6 requires both networks to reach each other.
 
-## Component · Origin · License
+<details>
+<summary>Component · Origin · License</summary>
 
 | Component | Origin | License |
 | --- | --- | --- |
@@ -168,6 +162,8 @@ FlashNAS Camera Management controls cameras and schedules recordings. go2rtc han
 Windows uses Gyan’s unmodified FFmpeg and FFprobe binaries. The source archive includes FFmpeg and its configuration, but lacks some dependency sources and the complete build recipe. FlashNAS adds Microsoft’s `vcomp140.dll` to the original ImageMagick files. The DLL has separate Microsoft terms. Its original installer and redistribution grant remain unverified.
 
 On Debian, Syncthing comes directly from the upstream binary release in a FlashNAS ZIP, outside APT. FlashNAS builds go2rtc from upstream 1.9.14 with six patches.
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

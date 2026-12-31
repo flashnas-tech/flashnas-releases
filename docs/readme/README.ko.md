@@ -12,14 +12,13 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 | 기기 | 설치 파일 | 추가 다운로드 | 첫 다운로드 합계 | 압축 해제 후 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Windows 11 권장 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Apple Silicon 탑재 Mac 전용입니다. Intel Mac용 버전은 없습니다. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 권장<br>Windows 10 호환성 미확인 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 설치 스크립트 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(권장)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **App Store 출시 절차 진행 중** | — | — | — |
 
 압축 해제 크기는 프로그램 파일 기준이며 실제 사용량은 환경에 따라 다릅니다.
-
-**iPhone · App Store 출시 절차 진행 중** Apple Silicon 탑재 Mac 전용입니다. Intel Mac용 버전은 없습니다.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 서버가 준비되면 같은 홈 네트워크에서 앱으로 다운로드용이 아닌 연결용 QR 코드를 스캔하고 첫 관리자 계정을 만드세요. 서버의 소프트웨어 업데이트 메뉴 또는 Android 앱에서 업데이트를 확인하세요.
 
-<details>
-<summary>Edge에서 다운로드를 차단했거나 Windows에 경고가 표시되나요?</summary>
+### Edge에서 다운로드를 차단했거나 Windows에 경고가 표시되나요?
 
 1. 이 설치 파일에는 서명이 없습니다. Edge에서 Ctrl+J를 눌러 해당 파일의 경고 내용을 확인하세요. 이번 릴리스에서 받은 파일이고 다운로드 횟수가 적다는 경고만 있는 경우에만 추가 옵션 → 유지 → 더 보기 → 그래도 유지를 선택하세요. SmartScreen은 켜 두세요.
 2. 다운로드 폴더에서 PowerShell을 열고 이 검사를 실행하세요. 결과가 `True`가 아니거나 위협이 감지되거나 관리자가 파일을 차단한 경우 중단하세요.
@@ -43,14 +41,9 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 [Windows 설치 파일 다시 다운로드](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>Windows에서 카메라 영상이 보이지 않나요?</summary>
+### Windows에서 카메라 영상이 보이지 않나요?
 
 재생을 시작하세요. 작업 관리자 → 세부 정보에서 `go2rtc.exe`를 마우스 오른쪽 버튼으로 클릭하고 파일 위치 열기를 선택하세요. Windows 보안 → 방화벽 및 네트워크 보호 → 방화벽에서 앱 허용 → 설정 변경에서 방금 위치를 확인한 파일을 선택하세요. 목록에 없으면 다른 앱 허용을 선택하세요. 신뢰할 수 있는 홈 네트워크에서만 개인 네트워크에 한해 허용하세요. 같은 Wi-Fi에서 다시 시도하세요.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ Cloudflare Tunnel과 도메인을 직접 설정하고 앱의 사용자 지정 �
 
 **△ P2P** 앱은 먼저 로컬 네트워크로 연결을 시도한 다음 활성화된 Tailcat을 사용합니다. Tailcat은 P2P 직접 연결을 우선하며 필요하면 공개 DERP 서버를 통해 암호화된 데이터를 중계할 수 있습니다. 그래도 연결되지 않으면 설정한 다른 경로로 자동 전환됩니다. NAS를 온라인으로 유지하세요. 관리자가 P2P를 켠 후 집 Wi-Fi에서 한 번 로그인하거나 신뢰할 수 있는 출처에서 받은 전체 연결 코드를 가져오세요. IPv6 직접 연결은 두 네트워크가 서로 통신할 수 있어야 합니다.
 
-## 구성 요소 · 출처 · 라이선스
+<details>
+<summary>구성 요소 · 출처 · 라이선스</summary>
 
 | 구성 요소 | 출처 | 라이선스 |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ Cloudflare Tunnel과 도메인을 직접 설정하고 앱의 사용자 지정 �
 | ZeroNews 4.1.6 | [공식 다운로드 · zeronews.cc](https://zeronews.cc/download) | [상용 · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [공식 다운로드 · bin.ngrok.com](https://ngrok.com/download) | [상용 · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

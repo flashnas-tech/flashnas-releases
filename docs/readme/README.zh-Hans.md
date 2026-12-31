@@ -12,14 +12,13 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 | 平台 | 安装文件 | 首装补件 | 首次下载总量 | 解包体积 |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · 推荐 Windows 11 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>仅支持 Apple 芯片，未提供 Intel Mac 安装包。 | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · 推荐 Windows 11<br>Windows 10 兼容性尚未确认 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 安装脚本 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(推荐)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **App Store 正在上架。** | — | — | — |
 
 解包体积只统计程序文件，实际磁盘占用随系统和数据而变。
-
-**iPhone · App Store 正在上架。** 仅支持 Apple 芯片，未提供 Intel Mac 安装包。
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 主机服务启动后，手机连到同一家庭网络，用 App 扫描连接码（不是下载码），按提示创建首个管理员账号。主机在「软件更新」中检查更新，Android 在 App 内检查更新。
 
-<details>
-<summary>Microsoft Edge 无法下载，或 Windows 提示风险？</summary>
+### Microsoft Edge 无法下载，或 Windows 提示风险？
 
 1. 此安装包尚未签名。按 Ctrl+J 打开 Edge 下载记录。仅当提示此处下载的官方文件「不常下载」时，选择「更多操作 → 保留 → 显示更多 → 仍然保留」。保持 SmartScreen 开启。
 2. 在下载文件夹打开 PowerShell，执行下方命令。结果不是 `True`、检测到威胁或管理员禁止运行时，请停止安装。
@@ -43,14 +41,9 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 [重新下载 Windows 安装包](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>Windows 主机添加摄像头后没有画面？</summary>
+### Windows 主机添加摄像头后没有画面？
 
 先在手机上播放一次。电脑打开「任务管理器 → 详细信息」，右键 `go2rtc.exe`，选择「打开文件所在的位置」。打开「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙 → 更改设置」，核对程序路径。列表中没有时，选「允许其他应用 → 浏览」，添加刚找到的文件。仅在可信家庭网络勾选「专用」，不要勾选「公用」。手机连到同一家庭网络后重试。
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责�
 
 **△ P2P** App 优先走局域网，再尝试已启用的 Tailcat。Tailcat 优先尝试 P2P 直连，无法直连时可能通过公共 DERP 服务器中继加密流量。如果仍连不上，App 会自动切换到你配置的其他线路。请保持 NAS 在线。管理员开启 P2P 后，在家中 Wi-Fi 下登录一次，或导入来源可信的完整连接码。IPv6 直连需两端网络互通。
 
-## 组件 · 来源 · 许可
+<details>
+<summary>组件 · 来源 · 许可</summary>
 
 | 组件 | 来源 | 许可 |
 | --- | --- | --- |
@@ -168,6 +162,8 @@ FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责�
 Windows 使用 Gyan 编译的 FFmpeg 和 FFprobe 原版程序，我们没有修改或重新编译。源码包包含 FFmpeg 和配置，尚缺部分依赖源码和完整构建步骤。ImageMagick 的原版文件保持不变，由 FlashNAS 另加微软的 `vcomp140.dll`。该运行库适用微软的独立许可，原始安装来源与再分发授权尚未核实。
 
 Debian 的 Syncthing 使用上游原版二进制文件，由 FlashNAS 打包为 ZIP 按需下载，不通过 APT 安装。go2rtc 1.9.14.5 是我们在上游 1.9.14 基础上加入六个补丁后构建的版本。
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

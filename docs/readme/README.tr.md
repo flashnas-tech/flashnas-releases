@@ -12,14 +12,13 @@ FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya
 
 | Cihaz | Kurulum dosyası | Ek indirme | Toplam | Açılmış boyut |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Windows 11 önerilir | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Yalnızca Apple çipli Mac modelleri içindir. Intel işlemcili Mac sürümü yoktur. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 önerilir<br>Windows 10 uyumluluğu doğrulanmadı | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 kurulum betiği · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(önerilen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **App Store’da yayımlanma süreci devam ediyor.** | — | — | — |
 
 Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanımı değişebilir.
-
-**iPhone · App Store’da yayımlanma süreci devam ediyor.** Yalnızca Apple çipli Mac modelleri içindir. Intel işlemcili Mac sürümü yoktur.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanım
 
 Sunucu hazır olduğunda aynı ev ağında uygulamayla indirme kodunu değil, bağlantı QR kodunu tarayın. İlk yönetici hesabını oluşturun. Güncellemeleri sunucudaki Yazılım güncellemeleri bölümünden veya Android uygulamasından kontrol edin.
 
-<details>
-<summary>Edge indirmeyi engelledi mi veya Windows bir uyarı mı gösterdi?</summary>
+### Edge indirmeyi engelledi mi veya Windows bir uyarı mı gösterdi?
 
 1. Bu yükleyici dijital olarak imzalanmamıştır. Edge’de Ctrl+J tuşlarına basıp dosyayla ilgili uyarıyı okuyun. Yalnızca dosyayı bu sürümden indirdiyseniz ve tek uyarı dosyanın sık indirilmediğiyle ilgiliyse Diğer seçenekler → Sakla → Daha fazla göster → Yine de sakla yolunu izleyin. SmartScreen açık kalsın.
 2. İndirme klasöründe PowerShell’i açın ve bu denetimi çalıştırın. Sonuç `True` değilse, bir tehdit bildirilirse veya yöneticiniz dosyayı engelliyorsa durun.
@@ -43,14 +41,9 @@ Doğruladığınız dosya için yalnızca bilinmeyen yayımcı uyarısı çıkar
 
 [Windows yükleyicisini yeniden indir](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>Windows’ta kamera görüntüsü yok mu?</summary>
+### Windows’ta kamera görüntüsü yok mu?
 
 Oynatmayı başlatın. Görev Yöneticisi → Ayrıntılar bölümünde `go2rtc.exe` dosyasına sağ tıklayıp Dosya konumunu aç’ı seçin. Windows Güvenliği → Güvenlik duvarı ve ağ koruması → Bir uygulamaya güvenlik duvarı üzerinden izin ver → Ayarları değiştir bölümünde tam olarak bu dosyayı seçin. Listede yoksa Başka bir uygulamaya izin ver’i kullanın. Güvendiğiniz bir ev ağında yalnızca Özel seçeneğini işaretleyin. Aynı Wi-Fi ağında yeniden deneyin.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ Ortak bileşenler bir kez indirilir.
 
 **△ P2P** Uygulama önce yerel ağı, sonra etkinse Tailcat’i dener. Tailcat doğrudan P2P bağlantısına öncelik verir ve şifreli trafiği herkese açık bir DERP sunucusu üzerinden iletebilir. Gerekirse uygulama ayarladığınız diğer bağlantılara otomatik olarak geçer. NAS çevrimiçi kalmalıdır. Yönetici P2P’yi etkinleştirdikten sonra evdeki Wi-Fi ağından bir kez oturum açın veya güvenilir bir kaynaktan tam bağlantı kodunu içe aktarın. Doğrudan IPv6 için iki ağın birbirine erişebilmesi gerekir.
 
-## Bileşen · Kaynak · Lisans
+<details>
+<summary>Bileşen · Kaynak · Lisans</summary>
 
 | Bileşen | Kaynak | Lisans |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ Ortak bileşenler bir kez indirilir.
 | ZeroNews 4.1.6 | [Resmî indirme · zeronews.cc](https://zeronews.cc/download) | [Ticari · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [Resmî indirme · bin.ngrok.com](https://ngrok.com/download) | [Ticari · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

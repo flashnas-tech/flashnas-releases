@@ -12,14 +12,13 @@ FlashNAS trasforma il computer di casa in un NAS. Da iPhone o da un telefono And
 
 | Dispositivo | Installer | Download aggiuntivo | Totale | File estratti |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Windows 11 consigliato | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Solo per Mac con chip Apple. Nessuna versione per Mac Intel. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Windows 11 consigliato<br>Compatibilità con Windows 10 non confermata | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 script di installazione · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(consigliato)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **Pubblicazione sull’App Store in corso.** | — | — | — |
 
 La dimensione estratta riguarda solo i file del programma. Lo spazio effettivo varia.
-
-**iPhone · Pubblicazione sull’App Store in corso.** Solo per Mac con chip Apple. Nessuna versione per Mac Intel.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ La dimensione estratta riguarda solo i file del programma. Lo spazio effettivo v
 
 Quando il server è pronto, sulla stessa rete domestica scansiona con l’app il codice QR di connessione, non quello di download. Crea il primo account amministratore. Cerca gli aggiornamenti in Aggiornamenti software sul server o nell’app Android.
 
-<details>
-<summary>Edge ha bloccato il download o Windows ha mostrato un avviso?</summary>
+### Edge ha bloccato il download o Windows ha mostrato un avviso?
 
 1. Il programma di installazione non è firmato. In Edge premi Ctrl+J e leggi l’avviso relativo al file. Solo se l’avviso segnala un download poco comune e il file proviene da questa versione, scegli Altre opzioni → Mantieni → Mostra altro → Mantieni comunque. Lascia SmartScreen attivo.
 2. Apri PowerShell nella cartella del download ed esegui questa verifica. Fermati se il risultato è diverso da `True`, se viene segnalata una minaccia o se l’amministratore blocca il file.
@@ -43,14 +41,9 @@ Se per il file verificato compare solo un avviso di autore sconosciuto, scegli U
 
 [Scarica di nuovo il programma di installazione per Windows](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>La videocamera non mostra immagini su Windows?</summary>
+### La videocamera non mostra immagini su Windows?
 
 Avvia la riproduzione. In Gestione attività → Dettagli, fai clic con il pulsante destro su `go2rtc.exe` → Apri percorso file. In Sicurezza di Windows → Firewall e protezione rete → Consenti app tramite firewall → Modifica impostazioni, seleziona esattamente quel file (Consenti un’altra app se manca). Consenti solo Privata, su una rete domestica attendibile. Riprova sulla stessa rete Wi-Fi.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ I componenti condivisi si scaricano una sola volta.
 
 **△ P2P** L’app prova prima la rete locale, poi Tailcat se attivo. Tailcat preferisce il P2P diretto e può inoltrare il traffico cifrato tramite un server DERP pubblico. Se necessario l’app passa automaticamente alle altre connessioni configurate. Tieni il NAS online. Dopo che un amministratore ha attivato il P2P, accedi una volta dal Wi-Fi di casa o importa un codice di connessione completo da una fonte affidabile. Per IPv6 diretto le due reti devono poter comunicare.
 
-## Componente · Origine · Licenza
+<details>
+<summary>Componente · Origine · Licenza</summary>
 
 | Componente | Origine | Licenza |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ I componenti condivisi si scaricano una sola volta.
 | ZeroNews 4.1.6 | [Download ufficiale · zeronews.cc](https://zeronews.cc/download) | [Commerciale · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [Download ufficiale · bin.ngrok.com](https://ngrok.com/download) | [Commerciale · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

@@ -12,14 +12,13 @@ FlashNAS zamienia domowy komputer w serwer NAS. Na iPhonie lub telefonie z Andro
 
 | Urządzenie | Instalator | Dodatkowo | Łącznie | Po rozpakowaniu |
 | --- | ---: | ---: | ---: | ---: |
-| macOS 11+ · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
-| Windows x64 · Zalecany system Windows 11 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| macOS 11+<br>Tylko komputery Mac z układem Apple. Brak wersji dla komputerów Mac z procesorem Intel. | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 · Zalecany system Windows 11<br>Zgodność z Windows 10 niepotwierdzona | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
 | Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 skrypt instalacyjny · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(zalecane)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android 8.0+ · ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+| iPhone | **Trwa proces publikacji w App Store.** | — | — | — |
 
 Rozmiar po rozpakowaniu obejmuje tylko pliki programu. Faktyczne użycie dysku może się różnić.
-
-**iPhone · Trwa proces publikacji w App Store.** Tylko komputery Mac z układem Apple. Brak wersji dla komputerów Mac z procesorem Intel.
 
 [SHA-256 · Windows / macOS / Debian / Android](../../versions/5.0.7/SHA256SUMS-all.txt)
 
@@ -29,8 +28,7 @@ Rozmiar po rozpakowaniu obejmuje tylko pliki programu. Faktyczne użycie dysku m
 
 Po uruchomieniu serwera w tej samej sieci domowej zeskanuj w aplikacji kod QR połączenia, a nie pobierania. Utwórz pierwsze konto administratora. Sprawdź aktualizacje w sekcji aktualizacji oprogramowania serwera lub w aplikacji na Androida.
 
-<details>
-<summary>Edge zablokował pobieranie lub Windows wyświetlił ostrzeżenie?</summary>
+### Edge zablokował pobieranie lub Windows wyświetlił ostrzeżenie?
 
 1. Ten instalator nie ma podpisu cyfrowego. W Edge naciśnij Ctrl+J i przeczytaj ostrzeżenie dotyczące pliku. Tylko jeśli plik pochodzi z tego wydania, a ostrzeżenie dotyczy wyłącznie rzadkiego pobierania, wybierz Więcej opcji → Zachowaj → Pokaż więcej → Zachowaj mimo to. Pozostaw filtr SmartScreen włączony.
 2. Otwórz PowerShell w folderze pobierania i uruchom tę weryfikację. Przerwij, jeśli wynik jest inny niż `True`, zgłoszono zagrożenie lub administrator blokuje plik.
@@ -43,14 +41,9 @@ Jeśli po weryfikacji pliku pojawi się tylko ostrzeżenie o nieznanym wydawcy, 
 
 [Pobierz ponownie instalator dla systemu Windows](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe)
 
-</details>
-
-<details>
-<summary>Brak obrazu z kamery w systemie Windows?</summary>
+### Brak obrazu z kamery w systemie Windows?
 
 Rozpocznij odtwarzanie. W Menedżerze zadań na karcie Szczegóły kliknij prawym przyciskiem myszy `go2rtc.exe` i wybierz Otwórz lokalizację pliku. W aplikacji Zabezpieczenia Windows wybierz Zapora i ochrona sieci → Zezwalaj aplikacji na dostęp przez zaporę → Zmień ustawienia. Wybierz dokładnie ten plik. Jeśli go nie ma, kliknij Zezwalaj na dostęp innej aplikacji. W zaufanej sieci domowej zezwól na dostęp wyłącznie w sieciach prywatnych. Spróbuj ponownie w tej samej sieci Wi-Fi.
-
-</details>
 
 ### Debian 13 (Trixie) · ARM64
 
@@ -148,7 +141,8 @@ Wspólne składniki pobierane są raz.
 
 **△ P2P** Aplikacja najpierw próbuje połączenia przez sieć lokalną, a następnie przez Tailcat, jeśli jest włączony. Tailcat preferuje bezpośrednie P2P i może przekazywać zaszyfrowane dane przez publiczny serwer DERP. W razie potrzeby aplikacja automatycznie przełącza się na inne skonfigurowane połączenia. NAS musi być online. Po włączeniu P2P przez administratora zaloguj się raz przez domowe Wi-Fi lub zaimportuj pełny kod połączenia z zaufanego źródła. Bezpośrednie połączenie IPv6 wymaga wzajemnej dostępności obu sieci.
 
-## Składnik · Źródło · Licencja
+<details>
+<summary>Składnik · Źródło · Licencja</summary>
 
 | Składnik | Źródło | Licencja |
 | --- | --- | --- |
@@ -164,6 +158,8 @@ Wspólne składniki pobierane są raz.
 | ZeroNews 4.1.6 | [Oficjalne pobieranie · zeronews.cc](https://zeronews.cc/download) | [Komercyjne · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
 | ngrok 3.39.13 | [Oficjalne pobieranie · bin.ngrok.com](https://ngrok.com/download) | [Komercyjne · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
+
+</details>
 
 <a name="development"></a>
 <a name="license"></a>

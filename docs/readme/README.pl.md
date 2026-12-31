@@ -161,6 +161,8 @@ Wspólne składniki pobierane są raz.
 | ngrok 3.39.13 | [Oficjalne pobieranie · bin.ngrok.com](https://ngrok.com/download) | [Komercyjne · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+W systemie Windows FlashNAS używa niezmodyfikowanych wersji FFmpeg i FFprobe od Gyan. Plik `vcomp140.dll` dodany dla ImageMagick jest identyczny co do bajtu z plikiem w pakiecie środowiska uruchomieniowego Microsoft dla architektury x64.
+
 </details>
 
 <a name="development"></a>

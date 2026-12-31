@@ -161,6 +161,8 @@ Cloudflare Tunnel とドメインはご自身で設定し、HTTPS URL をアプ�
 | ngrok 3.39.13 | [公式サイトからダウンロード · bin.ngrok.com](https://ngrok.com/download) | [商用 · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+Windows 版では Gyan が配布する FFmpeg と FFprobe をそのまま使用しています。FlashNAS が ImageMagick 用に追加した `vcomp140.dll` は、Microsoft の x64 ランタイムに含まれる同名ファイルとバイト単位で一致します。
+
 </details>
 
 <a name="development"></a>

@@ -161,6 +161,8 @@ Ortak bileşenler bir kez indirilir.
 | ngrok 3.39.13 | [Resmî indirme · bin.ngrok.com](https://ngrok.com/download) | [Ticari · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+Windows’ta FlashNAS, Gyan tarafından dağıtılan FFmpeg ve FFprobe dosyalarını değiştirmeden kullanır. ImageMagick için eklenen `vcomp140.dll`, Microsoft x64 çalışma zamanı paketindeki dosyayla bayt bayt aynıdır.
+
 </details>
 
 <a name="development"></a>

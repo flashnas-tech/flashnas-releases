@@ -161,6 +161,8 @@ Gemeinsame Komponenten werden nur einmal geladen.
 | ngrok 3.39.13 | [Offizieller Download · bin.ngrok.com](https://ngrok.com/download) | [Kommerziell · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+Unter Windows verwendet FlashNAS FFmpeg und FFprobe unverändert von Gyan. Die für ImageMagick hinzugefügte Datei `vcomp140.dll` stimmt Byte für Byte mit der Datei aus dem x64-Laufzeitpaket von Microsoft überein.
+
 </details>
 
 <a name="development"></a>

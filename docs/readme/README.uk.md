@@ -161,6 +161,8 @@ Mac і Windows завантажують повідомлення під час �
 | ngrok 3.39.13 | [Офіційне завантаження · bin.ngrok.com](https://ngrok.com/download) | [Комерційне ПЗ · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+У Windows FlashNAS використовує оригінальні збірки FFmpeg і FFprobe від Gyan. Файл `vcomp140.dll`, доданий для ImageMagick, побайтово збігається з файлом із пакета середовища виконання Microsoft для x64.
+
 </details>
 
 <a name="development"></a>

@@ -18,7 +18,9 @@ Debian 13 (Trixie) ARM64 uses system packages for these tools. See [installation
 
 FlashNAS packages the [ImageMagick 7.1.2-18 portable Q16-HDRI x64 release](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-18) as revision `7.1.2-18-1`. All 13 upstream files match byte for byte. FlashNAS adds its package manifest and `vcomp140.dll`, which `magick.exe` loads for parallel processing.
 
-The DLL identifies Microsoft Corporation as its publisher. It is separate from the ImageMagick distribution and license. Its original installer and the applicable redistribution grant have not been independently confirmed. See [Microsoft’s redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files).
+The added DLL matches the file in [Microsoft Visual C++ Redistributable 14.50.35719.0 for x64](https://github.com/microsoft/winget-pkgs/blob/master/manifests/m/Microsoft/VCRedist/2015%2B/x64/14.50.35719.0/Microsoft.VCRedist.2015%2B.x64.installer.yaml) byte for byte. The [Microsoft installer](https://download.visualstudio.microsoft.com/download/pr/6f02464a-5e9b-486d-a506-c99a17db9a83/8995548DFFFCDE7C49987029C764355612BA6850EE09A7B6F0FDDC85BDC5C280/VC_redist.x64.exe) has SHA-256 `8995548dfffcde7c49987029c764355612ba6850ee09a7b6f0fddc85bdc5c280`.
+
+`vcomp140.dll` © Microsoft Corporation. All rights reserved. [Microsoft’s redistribution terms](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) apply separately from the ImageMagick license.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |

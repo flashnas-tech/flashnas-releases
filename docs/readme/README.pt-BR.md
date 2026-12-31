@@ -161,6 +161,8 @@ Os componentes compartilhados são baixados uma vez.
 | ngrok 3.39.13 | [Download oficial · bin.ngrok.com](https://ngrok.com/download) | [Comercial · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+No Windows, o FlashNAS usa o FFmpeg e o FFprobe da Gyan sem alterações. O arquivo `vcomp140.dll` adicionado para o ImageMagick é idêntico, byte a byte, ao do pacote de runtime x64 da Microsoft.
+
 </details>
 
 <a name="development"></a>

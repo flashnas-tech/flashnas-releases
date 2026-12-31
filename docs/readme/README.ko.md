@@ -161,6 +161,8 @@ Cloudflare Tunnel과 도메인을 직접 설정하고 앱의 사용자 지정 �
 | ngrok 3.39.13 | [공식 다운로드 · bin.ngrok.com](https://ngrok.com/download) | [상용 · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+Windows에서는 Gyan이 배포한 FFmpeg와 FFprobe를 수정 없이 사용합니다. FlashNAS가 ImageMagick용으로 추가한 `vcomp140.dll`은 Microsoft x64 런타임에 포함된 파일과 바이트 단위로 일치합니다.
+
 </details>
 
 <a name="development"></a>

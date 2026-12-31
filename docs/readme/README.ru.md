@@ -161,6 +161,8 @@ Mac и Windows загружают уведомления при установк
 | ngrok 3.39.13 | [Официальная загрузка · bin.ngrok.com](https://ngrok.com/download) | [Коммерческое ПО · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+В Windows FlashNAS использует оригинальные сборки FFmpeg и FFprobe от Gyan. Файл `vcomp140.dll`, добавленный для ImageMagick, побайтно совпадает с файлом из пакета среды выполнения Microsoft для x64.
+
 </details>
 
 <a name="development"></a>

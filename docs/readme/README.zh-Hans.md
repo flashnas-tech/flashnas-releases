@@ -161,7 +161,7 @@ FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责�
 | ngrok 3.39.13 | [官网下载 · bin.ngrok.com](https://ngrok.com/download) | [商业软件 · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
-Windows 使用 Gyan 编译的 FFmpeg 和 FFprobe 原版程序，我们没有修改或重新编译。源码包包含 FFmpeg 和配置，尚缺部分依赖源码和完整构建步骤。ImageMagick 的原版文件保持不变，由 FlashNAS 另加微软的 `vcomp140.dll`。该运行库适用微软的独立许可，原始安装来源与再分发授权尚未核实。
+Windows 版使用 Gyan 提供的原版 FFmpeg 和 FFprobe。FlashNAS 为 ImageMagick 添加的 `vcomp140.dll` 与微软 x64 运行库中的同名文件逐字节一致。
 
 Debian 的 Syncthing 使用上游原版二进制文件，由 FlashNAS 打包为 ZIP 按需下载，不通过 APT 安装。go2rtc 1.9.14.5 是我们在上游 1.9.14 基础上加入六个补丁后构建的版本。
 

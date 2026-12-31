@@ -161,6 +161,8 @@ Mac 和 Windows 首次安裝時會下載授權文件，Debian 安裝檔已包含
 | ngrok 3.39.13 | [官網下載 · bin.ngrok.com](https://ngrok.com/download) | [商業軟體 · ngrok](https://ngrok.com/tos) |
 | cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
+Windows 版使用 Gyan 提供的原版 FFmpeg 和 FFprobe。FlashNAS 為 ImageMagick 加入的 `vcomp140.dll` 與微軟 x64 執行階段套件中的同名檔案完全相同。
+
 </details>
 
 <a name="development"></a>

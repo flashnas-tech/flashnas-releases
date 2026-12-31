@@ -14,7 +14,7 @@ FlashNAS превращает домашний компьютер в сетев�
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 скрипт установки · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(рекомендуется)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Размер после распаковки учитывает только файлы программы. Реальный объём на диске может отличаться.
@@ -27,7 +27,18 @@ FlashNAS превращает домашний компьютер в сетев�
 
 ### Debian 13 (Trixie) · ARM64
 
-**Онлайн · только скрипт**
+**Перед установкой** — Загрузите систему с systemd. Если не хватает базовых утилит, выполните команды от root (`su -`) или добавьте `sudo` перед каждой. Если всё установлено, пропустите этот шаг.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**Автоматическая установка или восстановление при необходимости (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+При ошибке APT проверьте указанный журнал, устраните проблему с пакетами и повторите команду скрипта. `/var/log/flashnas-apt-*.log`
+
+**Онлайн · только скрипт · рекомендуется**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-Скрипт при необходимости скачивает установщик и проверяет его. Оба способа могут использовать APT. При новой установке сервер работает от имени root.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+Скрипт при необходимости скачивает установщик и проверяет его. В обоих случаях скрипт устанавливает через APT недостающие медиапрограммы, включая FFmpeg. При прямом запуске `.run` установка остановится, если какой-либо программы не хватает. При новой установке сервер работает от имени root.
 
 ### Медиаинструменты и лицензии сторонних компонентов
 
@@ -66,7 +75,9 @@ Mac и Windows загружают уведомления при установк
 | Удалённый доступ | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Удалённый доступ | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-Для Cloudflare Tunnel настройте домен и туннель в своей учётной записи Cloudflare, затем введите токен туннеля в FlashNAS.
+Для редкого доступа в материковом Китае рекомендуем ZeroNews, в других регионах — ngrok. Для больших файлов сначала попробуйте прямое соединение Tailcat.
+
+Настройте Cloudflare Tunnel и домен самостоятельно и добавьте HTTPS-адрес в приложении как пользовательский. В приложении нет настроек Cloudflare.
 
 Общие компоненты загружаются один раз.
 
@@ -123,6 +134,9 @@ Mac и Windows загружают уведомления при установк
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 исправлений](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [Официальная загрузка · zeronews.cc](https://zeronews.cc/download) | [Коммерческое ПО · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Официальная загрузка · bin.ngrok.com](https://ngrok.com/download) | [Коммерческое ПО · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

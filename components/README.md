@@ -36,7 +36,13 @@ The DLL identifies Microsoft Corporation as its publisher. It is separate from t
 
 ## Independent remote access providers
 
-[Cloudflare Tunnel](https://github.com/cloudflare/cloudflared) uses the Apache-2.0 cloudflared client. [ngrok](https://ngrok.com/tos) and [ZeroNews](https://zeronews.cc/download) distribute their own agents. Each provider sets its own service terms.
+FlashNAS downloads ZeroNews and ngrok directly from their official distribution servers. The cloudflared client comes from Cloudflare’s GitHub releases. Each provider sets its own service terms.
+
+| Component | Origin | License |
+| --- | --- | --- |
+| ZeroNews 4.1.6 | [Official download · zeronews.cc](https://zeronews.cc/download) | [Commercial · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Official download · bin.ngrok.com](https://ngrok.com/download) | [Commercial · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 ## Platform license archives
 

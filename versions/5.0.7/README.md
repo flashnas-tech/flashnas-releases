@@ -39,9 +39,17 @@ Windows ImageMagick includes the Microsoft OpenMP runtime. [Windows component de
 | Remote access | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Remote access | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-For Cloudflare Tunnel, configure your domain and tunnel in your own Cloudflare account, then enter the tunnel token in FlashNAS.
+For occasional access, try ZeroNews in mainland China or ngrok elsewhere. For large transfers, try a direct Tailcat connection first.
+
+Set up Cloudflare Tunnel and your domain yourself, then add the HTTPS URL as a custom address in the app. The app has no Cloudflare setup screen.
 
 The table shows download sizes. Count shared dependencies only once. For example, camera recording on Debian adds about 13.80 MB for go2rtc and FlashNAS Camera Management.
+
+| Component | Origin | License |
+| --- | --- | --- |
+| ZeroNews 4.1.6 | [Official download · zeronews.cc](https://zeronews.cc/download) | [Commercial · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Official download · bin.ngrok.com](https://ngrok.com/download) | [Commercial · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 ## Verify the files
 

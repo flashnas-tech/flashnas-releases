@@ -14,7 +14,7 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 安装脚本 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(推荐)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 解包体积只统计程序文件，实际磁盘占用随系统和数据而变。
@@ -27,7 +27,18 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 ### Debian 13 (Trixie) · ARM64
 
-**在线安装，只下载脚本**
+**安装前准备** — 请使用 systemd 启动。若缺少基础工具，先用 `su -` 切换到 root 执行以下命令，或在每条命令前加 `sudo`。工具已齐全可跳过。
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**脚本自动补装或修复 (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+若 APT 失败，请查看屏幕提示的日志，解决软件包问题后重新执行原脚本命令。 `/var/log/flashnas-apt-*.log`
+
+**在线安装，只下载脚本 · 推荐**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-脚本自动连接 FlashNAS 下载站，下载并校验安装包。指定本地包时校验后直接使用，不重复下载。两种方式都可能通过 APT 补装系统依赖。新建系统目录时，服务以 root 身份运行。 请使用交互式终端，准备好 sudo、systemd、Python 3 和可信的 IPv4 局域网。`/var/lib` 可用空间需大于 2 GiB，`/var/tmp` 需能存放安装包。最后在浏览器打开终端显示的管理地址（端口 39101）。
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+脚本自动连接 FlashNAS 下载站，下载并校验安装包。指定本地包时校验后直接使用，不重复下载。两种方式都由脚本通过 APT 补装缺少的 FFmpeg 等媒体工具。直接运行 `.run` 时，缺少工具会导致安装停止。新建系统目录时，服务以 root 身份运行。 请使用交互式终端，准备好 sudo、systemd、Python 3 和可信的 IPv4 局域网。`/var/lib` 可用空间需大于 2 GiB，`/var/tmp` 需能存放安装包。最后在浏览器打开终端显示的管理地址（端口 39101）。
 
 ### 媒体工具与第三方许可资料
 
@@ -66,7 +75,9 @@ Mac 和 Windows 首装时自动下载许可资料。Debian 安装包已含这份
 | 远程访问 | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | 远程访问 | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-使用 Cloudflare Tunnel 时，请先在自己的 Cloudflare 账户中配置域名和隧道，再将隧道令牌填入 FlashNAS。
+日常远程查看，中国大陆建议用 ZeroNews，中国大陆以外建议用 ngrok。传大文件优先试 Tailcat 直连。
+
+Cloudflare Tunnel 和域名需自行配置。手机端没有 Cloudflare 配置入口，请在「自定义地址」中添加已配好的 HTTPS 地址。
 
 FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责视频流。表中列出两者合计下载量，已安装且版本匹配的组件不会重复下载。
 
@@ -123,6 +134,9 @@ FlashNAS Camera Management 负责摄像头管理和录像调度，go2rtc 负责�
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 个补丁](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [官网下载 · zeronews.cc](https://zeronews.cc/download) | [商业软件 · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [官网下载 · bin.ngrok.com](https://ngrok.com/download) | [商业软件 · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 Windows 使用 Gyan 编译的 FFmpeg 和 FFprobe 原版程序，我们没有修改或重新编译。源码包包含 FFmpeg 和配置，尚缺部分依赖源码和完整构建步骤。ImageMagick 的原版文件保持不变，由 FlashNAS 另加微软的 `vcomp140.dll`。该运行库适用微软的独立许可，原始安装来源与再分发授权尚未核实。
 

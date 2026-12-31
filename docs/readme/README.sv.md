@@ -14,7 +14,7 @@ FlashNAS gör din hemdator till en NAS. På din iPhone eller Android-telefon kan
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installationsskript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(rekommenderas)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Uppackad storlek avser bara programfilerna. Faktisk diskanvändning varierar.
@@ -27,7 +27,18 @@ Uppackad storlek avser bara programfilerna. Faktisk diskanvändning varierar.
 
 ### Debian 13 (Trixie) · ARM64
 
-**Online · endast skriptet**
+**Före installationen** — Starta med systemd. Om grundverktyg saknas kör du kommandona som root (`su -`) eller lägger till `sudo` före varje kommando. Hoppa annars över steget.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**Automatisk installation eller reparation vid behov (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+Om APT misslyckas läser du den angivna loggen, åtgärdar paketproblemet och kör samma skriptkommando igen. `/var/log/flashnas-apt-*.log`
+
+**Online · endast skriptet · rekommenderas**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-Skriptet hämtar installationsfilen vid behov och verifierar den. Båda metoderna kan använda APT. Vid nyinstallation körs servern som root.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+Skriptet hämtar installationsfilen vid behov och verifierar den. I båda fallen installerar skriptet saknade medieverktyg som FFmpeg via APT. Om du kör `.run` direkt avbryts installationen om något verktyg saknas. Vid nyinstallation körs servern som root.
 
 ### Medieverktyg och tredjepartslicenser
 
@@ -66,7 +75,9 @@ Mac och Windows hämtar licenstexterna vid installationen. I Debian ingår de i 
 | Fjärråtkomst | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Fjärråtkomst | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-För Cloudflare Tunnel behöver du konfigurera domänen och tunneln i ditt eget Cloudflare-konto och sedan ange tunnelns token i FlashNAS.
+Prova ZeroNews i Fastlandskina och ngrok i andra regioner för sporadisk åtkomst. Prova först en direktanslutning med Tailcat för stora filer.
+
+Konfigurera Cloudflare Tunnel och domänen själv och lägg till HTTPS-adressen som en anpassad adress. Appen saknar inställningar för Cloudflare.
 
 Delade komponenter hämtas en gång.
 
@@ -123,6 +134,9 @@ Delade komponenter hämtas en gång.
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 korrigeringar](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [Officiell nedladdning · zeronews.cc](https://zeronews.cc/download) | [Kommersiell · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Officiell nedladdning · bin.ngrok.com](https://ngrok.com/download) | [Kommersiell · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

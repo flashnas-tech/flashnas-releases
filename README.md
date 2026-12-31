@@ -14,7 +14,7 @@ FlashNAS turns a computer at home into a NAS. Use your iPhone or Android phone t
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 installation script · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(recommended)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Unpacked package sizes estimate program files only. Actual disk use varies.
@@ -27,7 +27,18 @@ Unpacked package sizes estimate program files only. Actual disk use varies.
 
 ### Debian 13 (Trixie) · ARM64
 
-**Online · script only**
+**Before installation** — Boot with systemd. If base tools are missing, run these commands as root (`su -`). If you use sudo, prefix each command with `sudo`. Skip this step if the tools are installed.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**Installed or repaired automatically as needed (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+If APT fails, check the log shown on screen, fix the package issue and rerun the same script command. `/var/log/flashnas-apt-*.log`
+
+**Online · script only · recommended**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-On Debian, the online script downloads and verifies the installer from `download.flashnas.tech`. Local setup verifies and uses the file you supplied. Both methods can use APT. Use an interactive terminal with sudo, systemd, Python 3 and a trusted private IPv4 LAN. Allow more than 2 GiB free under `/var/lib` and space for the installer under `/var/tmp`. Fresh installations run the server as root. Open the address printed by setup on port 39101 to finish.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+On Debian, the online script downloads and verifies the installer from `download.flashnas.tech`. Local setup verifies and uses the file you supplied. Both methods use the script to install missing media tools such as FFmpeg through APT. Running the `.run` file alone stops if a required tool is missing. Use an interactive terminal with sudo, systemd, Python 3 and a trusted private IPv4 LAN. Allow more than 2 GiB free under `/var/lib` and space for the installer under `/var/tmp`. Fresh installations run the server as root. Open the address printed by setup on port 39101 to finish.
 
 ### Media tools and third-party notices
 
@@ -66,7 +75,9 @@ Mac and Windows download these notices during setup. Debian includes them in the
 | Remote access | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Remote access | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-For Cloudflare Tunnel, configure your domain and tunnel in your own Cloudflare account, then enter the tunnel token in FlashNAS.
+For occasional access, try ZeroNews in mainland China or ngrok elsewhere. For large transfers, try a direct Tailcat connection first.
+
+Set up Cloudflare Tunnel and your domain yourself, then add the HTTPS URL as a custom address in the app. The app has no Cloudflare setup screen.
 
 FlashNAS Camera Management controls cameras and schedules recordings. go2rtc handles the video streams. The table counts both downloads together. FlashNAS reuses matching components already installed.
 
@@ -123,6 +134,9 @@ FlashNAS Camera Management controls cameras and schedules recordings. go2rtc han
 | Gopeed 1.9.3 | [GopeedLab](components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 patches](components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [Official download · zeronews.cc](https://zeronews.cc/download) | [Commercial · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Official download · bin.ngrok.com](https://ngrok.com/download) | [Commercial · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 Windows uses Gyan’s unmodified FFmpeg and FFprobe binaries. The source archive includes FFmpeg and its configuration, but lacks some dependency sources and the complete build recipe. FlashNAS adds Microsoft’s `vcomp140.dll` to the original ImageMagick files. The DLL has separate Microsoft terms. Its original installer and redistribution grant remain unverified.
 

@@ -14,7 +14,7 @@ FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機�
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 安裝指令碼 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(建議)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 解壓後大小僅計算程式檔案，實際磁碟用量依系統與資料而異。
@@ -27,7 +27,18 @@ FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機�
 
 ### Debian 13 (Trixie) · ARM64
 
-**線上安裝，只下載指令碼**
+**安裝前準備** — 請使用 systemd 啟動。若缺少基本工具，請用 `su -` 切換到 root 執行以下指令，或在每條指令前加上 `sudo`。工具齊全可略過。
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**指令碼自動安裝或修復 (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+若 APT 失敗，請查看畫面提示的記錄，解決套件問題後重新執行原指令。 `/var/log/flashnas-apt-*.log`
+
+**線上安裝，只下載指令碼 · 建議**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-指令碼會下載並驗證安裝檔，指定本機檔案時不會重複下載。兩種方式都可能使用 APT。全新安裝的服務以 root 身分執行。
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+指令碼會下載並驗證安裝檔，指定本機檔案時不會重複下載。兩種方式都會透過指令碼使用 APT 補裝缺少的 FFmpeg 等媒體工具。直接執行 `.run` 時，若缺少工具，安裝就會停止。全新安裝的服務以 root 身分執行。
 
 ### 媒體工具與第三方授權文件
 
@@ -66,7 +75,9 @@ Mac 和 Windows 首次安裝時會下載授權文件，Debian 安裝檔已包含
 | 遠端存取 | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | 遠端存取 | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-使用 Cloudflare Tunnel 時，請先在自己的 Cloudflare 帳戶中設定網域和通道，再將通道權杖填入 FlashNAS。
+日常遠端查看，中國大陸建議用 ZeroNews，中國大陸以外建議用 ngrok。傳輸大型檔案優先試 Tailcat 直連。
+
+請自行設定 Cloudflare Tunnel 和網域。手機端沒有 Cloudflare 設定入口，請在「自訂位址」加入設定好的 HTTPS 位址。
 
 共用元件只下載一次。
 
@@ -123,6 +134,9 @@ Mac 和 Windows 首次安裝時會下載授權文件，Debian 安裝檔已包含
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 個修補程式](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [官網下載 · zeronews.cc](https://zeronews.cc/download) | [商業軟體 · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [官網下載 · bin.ngrok.com](https://ngrok.com/download) | [商業軟體 · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

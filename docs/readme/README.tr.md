@@ -14,7 +14,7 @@ FlashNAS, evinizdeki bilgisayarı bir NAS cihazına dönüştürür. iPhone veya
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 kurulum betiği · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(önerilen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanımı değişebilir.
@@ -27,7 +27,18 @@ Açılmış boyut yalnızca program dosyalarını kapsar. Gerçek disk kullanım
 
 ### Debian 13 (Trixie) · ARM64
 
-**Çevrimiçi · yalnızca betik**
+**Kurulumdan önce** — Sistemi systemd ile başlatın. Temel araçlar eksikse komutları root olarak (`su -`) çalıştırın veya her komutun başına `sudo` ekleyin. Araçlar kuruluysa bu adımı atlayın.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**Gerektiğinde otomatik kurulum veya onarım (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+APT başarısız olursa belirtilen günlüğü inceleyin, paket sorununu giderin ve aynı betik komutunu yeniden çalıştırın. `/var/log/flashnas-apt-*.log`
+
+**Çevrimiçi · yalnızca betik · önerilen**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-Betik gerekirse kurulum dosyasını indirir ve doğrular. İki yöntem de APT kullanabilir. Yeni kurulumda sunucu root olarak çalışır.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+Betik gerekirse kurulum dosyasını indirir ve doğrular. Her iki yöntemde de betik, FFmpeg gibi eksik medya araçlarını APT ile kurar. `.run` dosyasını tek başına çalıştırırsanız eksik araç olduğunda kurulum durur. Yeni kurulumda sunucu root olarak çalışır.
 
 ### Medya araçları ve üçüncü taraf lisansları
 
@@ -66,7 +75,9 @@ Mac ve Windows lisansları kurulumda indirir. Debian kurulum paketinde bu belgel
 | Uzaktan erişim | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Uzaktan erişim | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-Cloudflare Tunnel için kendi Cloudflare hesabınızda alan adını ve tüneli yapılandırın, ardından tünel belirtecini FlashNAS’e girin.
+Ara sıra erişim için Çin ana karasında ZeroNews, diğer bölgelerde ngrok önerilir. Büyük dosyalarda önce doğrudan Tailcat bağlantısını deneyin.
+
+Cloudflare Tunnel ve alan adını kendiniz yapılandırıp HTTPS adresini özel adres olarak ekleyin. Uygulamada Cloudflare yapılandırma ekranı yoktur.
 
 Ortak bileşenler bir kez indirilir.
 
@@ -123,6 +134,9 @@ Ortak bileşenler bir kez indirilir.
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 yama](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [Resmî indirme · zeronews.cc](https://zeronews.cc/download) | [Ticari · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Resmî indirme · bin.ngrok.com](https://ngrok.com/download) | [Ticari · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

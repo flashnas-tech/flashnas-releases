@@ -14,7 +14,7 @@ FlashNAS macht deinen Computer zu Hause zum NAS. Auf deinem iPhone oder Android-
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 Installationsskript · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(empfohlen)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 Die entpackte Größe umfasst nur Programmdateien. Der tatsächliche Platzbedarf variiert.
@@ -27,7 +27,18 @@ Die entpackte Größe umfasst nur Programmdateien. Der tatsächliche Platzbedarf
 
 ### Debian 13 (Trixie) · ARM64
 
-**Online · nur das Skript**
+**Vor der Installation** — Mit systemd starten. Fehlende Basiswerkzeuge als root (`su -`) oder mit `sudo` vor jedem Befehl installieren. Bei vollständiger Ausstattung überspringen.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**Automatische Installation oder Reparatur bei Bedarf (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+Bei APT-Fehlern das angezeigte Protokoll prüfen, das Paketproblem beheben und den Skriptbefehl wiederholen. `/var/log/flashnas-apt-*.log`
+
+**Online · nur das Skript · empfohlen**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-Das Skript lädt das Paket bei Bedarf und prüft es. Beide Wege können APT nutzen. Bei Neuinstallation läuft der Server als root.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+Das Skript lädt das Paket bei Bedarf und prüft es. In beiden Fällen installiert das Skript fehlende Medienwerkzeuge wie FFmpeg über APT. Beim direkten Start der `.run`-Datei bricht die Installation ab, wenn ein Werkzeug fehlt. Bei Neuinstallation läuft der Server als root.
 
 ### Medienwerkzeuge und Lizenzhinweise Dritter
 
@@ -66,7 +75,9 @@ Mac und Windows laden die Hinweise bei der Einrichtung. Bei Debian liegen sie im
 | Fernzugriff | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | Fernzugriff | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-Richte für Cloudflare Tunnel die Domain und den Tunnel in deinem eigenen Cloudflare-Konto ein und gib dann das Tunnel-Token in FlashNAS ein.
+Für gelegentlichen Zugriff empfehlen wir in Festlandchina ZeroNews, andernorts ngrok. Für große Dateien zuerst eine direkte Tailcat-Verbindung versuchen.
+
+Cloudflare Tunnel und Domain selbst einrichten und die HTTPS-URL als eigene Adresse in der App hinzufügen. Die App hat keine Cloudflare-Einrichtung.
 
 Gemeinsame Komponenten werden nur einmal geladen.
 
@@ -123,6 +134,9 @@ Gemeinsame Komponenten werden nur einmal geladen.
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 Patches](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [Offizieller Download · zeronews.cc](https://zeronews.cc/download) | [Kommerziell · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [Offizieller Download · bin.ngrok.com](https://ngrok.com/download) | [Kommerziell · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

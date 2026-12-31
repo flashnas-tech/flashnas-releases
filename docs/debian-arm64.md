@@ -26,11 +26,22 @@ The script stops if required base tools are missing. On a minimal Debian install
 | `openssl`, `ca-certificates` | Online signature and HTTPS verification |
 | `apt`, `dpkg` | `apt-get` and `dpkg-query` for dependency installation or repair |
 
+Boot with systemd. If base tools are missing, run these commands as root (`su -`). If you use sudo, prefix each command with `sudo`. Skip this step if the tools are installed.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+If you used `su -`, return to the download folder before running the script. As root, omit `sudo` from the commands below. Installing sudo alone does not grant administrator privileges.
+
 ## Choose one method
 
-### 1. Online · Script only
+Both methods use the script to install missing media tools such as FFmpeg through APT. Running the `.run` file alone stops if a required tool is missing.
 
-Download the [FlashNAS Server online installation script](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh). In the download directory, run:
+### 1. Online · Script only (recommended)
+
+Download the [Debian 13 (Trixie) ARM64 installation script for FlashNAS Server](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh). In the download directory, run:
 
 ```bash
 sudo bash ./install-5.0.7-16.sh
@@ -40,7 +51,7 @@ The script contacts `download.flashnas.tech`, checks the Ed25519 signature on th
 
 ### 2. Local · Installer and script
 
-Save [FlashNAS-5.0.7-debian13-arm64.run](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) and [install-5.0.7-16.sh](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) in the same directory. From that directory, run:
+Save [FlashNAS-5.0.7-debian13-arm64.run](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) and [Debian 13 (Trixie) ARM64 installation script](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) in the same directory. From that directory, run:
 
 ```bash
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run

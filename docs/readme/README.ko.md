@@ -14,7 +14,7 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 | --- | ---: | ---: | ---: | ---: |
 | Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
 | Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
-| Debian 13 (Trixie) ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
+| Debian 13 (Trixie) ARM64 | [Debian 13 (Trixie) ARM64 설치 스크립트 · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) **(권장)**<br>[.run · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | 22.89 MB + APT | **54.01 MB** + APT | 137.83 MB + APT |
 | Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
 
 압축 해제 크기는 프로그램 파일 기준이며 실제 사용량은 환경에 따라 다릅니다.
@@ -27,7 +27,18 @@ FlashNAS로 집에 있는 컴퓨터를 NAS로 사용할 수 있습니다. iPhone
 
 ### Debian 13 (Trixie) · ARM64
 
-**온라인 설치 · 스크립트만 다운로드**
+**설치 전 준비** — systemd로 부팅하세요. 기본 도구가 없으면 root(`su -`)로 다음 명령을 실행하거나 각 명령 앞에 `sudo`를 붙이세요. 이미 설치했다면 건너뛰세요.
+
+```sh
+apt-get update
+apt-get install --no-upgrade --no-remove bash sudo python3 systemd iproute2 nftables util-linux passwd libc-bin coreutils openssl ca-certificates apt dpkg
+```
+
+**필요한 경우 자동 설치 또는 복구 (APT)** · `ffmpeg` (FFmpeg + FFprobe) · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+APT 오류가 발생하면 표시된 로그를 확인하고 패키지 문제를 해결한 후 같은 스크립트 명령을 다시 실행하세요. `/var/log/flashnas-apt-*.log`
+
+**온라인 설치 · 스크립트만 다운로드 · 권장**
 
 ```sh
 sudo bash ./install-5.0.7-16.sh
@@ -39,9 +50,7 @@ sudo bash ./install-5.0.7-16.sh
 sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
 ```
 
-스크립트가 필요하면 설치 파일을 다운로드하고 검증합니다. 두 방식 모두 APT를 사용할 수 있습니다. 새로 설치하면 서버가 root로 실행됩니다.
-
-**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+스크립트가 필요하면 설치 파일을 다운로드하고 검증합니다. 두 방법 모두 스크립트가 APT로 FFmpeg 등 누락된 미디어 도구를 설치합니다. `.run`만 실행하면 필요한 도구가 없을 때 설치가 중단됩니다. 새로 설치하면 서버가 root로 실행됩니다.
 
 ### 미디어 도구 및 타사 라이선스 고지
 
@@ -66,7 +75,9 @@ Mac과 Windows에서는 설치 중에 다운로드하며 Debian 설치 파일에
 | 원격 접속 | [ngrok](https://ngrok.com/download) | 11.39 MB | 12.34 MB | 11.09 MB |
 | 원격 접속 | [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/get-started/) (cloudflared) | 19.89 MB | 55.47 MB | 37.82 MB |
 
-Cloudflare Tunnel을 사용하려면 본인의 Cloudflare 계정에서 도메인과 터널을 설정한 후 FlashNAS에 터널 토큰을 입력하세요.
+가벼운 원격 접속은 중국 본토에서 ZeroNews, 그 외 지역에서 ngrok을 권장합니다. 대용량 전송은 Tailcat 직접 연결을 먼저 시도하세요.
+
+Cloudflare Tunnel과 도메인을 직접 설정하고 앱의 사용자 지정 주소에 HTTPS URL을 추가하세요. 앱에는 Cloudflare 설정 화면이 없습니다.
 
 공유 구성 요소는 한 번만 다운로드합니다.
 
@@ -123,6 +134,9 @@ Cloudflare Tunnel을 사용하려면 본인의 Cloudflare 계정에서 도메인
 | Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
 | go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 개 패치](../../components/go2rtc/1.9.14.5/) | MIT |
 | Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+| ZeroNews 4.1.6 | [공식 다운로드 · zeronews.cc](https://zeronews.cc/download) | [상용 · ZeroNews](https://docs.zeronews.cc/faq/subscription/plan) |
+| ngrok 3.39.13 | [공식 다운로드 · bin.ngrok.com](https://ngrok.com/download) | [상용 · ngrok](https://ngrok.com/tos) |
+| cloudflared 2026.11.2 | [Cloudflare · GitHub](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2) | [Apache-2.0](https://github.com/cloudflare/cloudflared/blob/2026.11.2/LICENSE) |
 
 <a name="development"></a>
 <a name="license"></a>

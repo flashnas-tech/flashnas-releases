@@ -2,11 +2,127 @@
 
 FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文件、浏览相册、播放影音、备份照片和视频，还能管理网络共享、同步和摄像头。文件保存在你指定的电脑文件夹里。
 
-**[最新版本](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [全部版本](https://github.com/flashnas-tech/flashnas-releases/releases) · [官网](https://flashnas.tech/zh-Hans/) · [视频教程](https://flashnas.tech/zh-Hans/tutorials/)
+**[最新版本](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [官网](https://flashnas.tech/zh-Hans/) · [视频教程](https://flashnas.tech/zh-Hans/tutorials/)
 
 <p align="center"><a href="https://flashnas.tech/zh-Hans/#overview"><img src="https://flashnas.tech/media/overview-brand.webp" width="400" alt="FlashNAS — Small on purpose. Fast by design."></a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
+
+## 下载与安装 · 5.0.7
+
+| 平台 | 安装文件 | 首装补件 | 首次下载总量 | 解包体积 |
+| --- | ---: | ---: | ---: | ---: |
+| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+
+Mac 和 Windows 首次安装时会联网下载必需组件。解包体积只统计程序文件，实际磁盘占用随系统和数据而变。 1 MB = 1,000,000 B.
+
+**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+
+- **macOS** — 打开磁盘映像，将 FlashNAS 拖入“应用程序”。应用已签名并通过 Apple 公证。
+- **Windows** — 安装程序未签名，请先核对 SHA-256，再运行。
+- **Android** — 打开 APK，点击“安装”。
+
+### Debian 13 · ARM64
+
+**在线安装，只下载脚本**
+
+```sh
+sudo bash ./install-5.0.7-16.sh
+```
+
+**本地安装，安装包和脚本放在同一目录**
+
+```sh
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+脚本自动连接 FlashNAS 下载站，下载并校验安装包。指定本地包时校验后直接使用，不重复下载。两种方式都可能通过 APT 补装系统依赖。新建系统目录时，服务以 root 身份运行。 请使用交互式终端，准备好 sudo、systemd、Python 3 和可信的 IPv4 局域网。`/var/lib` 可用空间需大于 2 GiB，`/var/tmp` 需能存放安装包。最后在浏览器打开终端显示的管理地址（端口 39101）。
+
+**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+### 首次安装的组件
+
+| 组件 | macOS | Windows | Debian |
+| --- | ---: | ---: | ---: |
+| 运行小程序 · Hub | 18.99 MB | 19.04 MB | 按需下载 |
+| 视频处理 · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
+| 照片元数据 · ExifTool | 8.98 MB | 10.90 MB | APT |
+| 图片转换 | sips | ImageMagick · 12.29 MB | APT |
+| 许可 | 0.09 MB | 0.64 MB | 已包含 |
+
+### 按需下载
+
+| 功能 | 组件 | macOS | Windows | Debian |
+| --- | --- | ---: | ---: | ---: |
+| 运行小程序 | Hub | 已包含 | 已包含 | 22.89 MB |
+| 文件同步 | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
+| 摄像头直播 | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
+| 摄像头录像 | NVR | 40 KB | 40 KB | 40 KB |
+| 执行远程下载 | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
+| 远程访问 / P2P 直连 | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+
+共用组件只需下载一次。摄像头录像需要 Hub、go2rtc 和 NVR，Debian 全新安装后启用录像约需再下载 36.69 MB。
+
+## 功能说明
+
+✓ 支持 · △ 有使用条件
+
+| 主机功能 | Windows | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| NAS 主机 | ✓ | ✓ | ✓ |
+| 接收照片与视频备份 | ✓ | ✓ | ✓ |
+| 相册与文件存储 | ✓ | ✓ | ✓ |
+| 全文搜索索引 | ✓ | ✓ | ✓ |
+| 文件同步 | ✓ | ✓ | ✓ |
+| 多用户与全家共享 | ✓ | ✓ | ✓ |
+| SMB / WebDAV | △ | ✓ | ✓ |
+| 执行远程下载 | ✓ | ✓ | ✓ |
+| 摄像头实时画面与录制 | ✓ | ✓ | ✓ |
+| 远程访问 / P2P 直连 | △ | △ | △ |
+
+| App 功能 | Android | iOS |
+| --- | :---: | :---: |
+| 照片与视频自动备份 | ✓ | △ |
+| 相册管理 | ✓ | ✓ |
+| 视频倍速与兼容播放 | ✓ | ✓ |
+| 文件管理 | ✓ | ✓ |
+| 全文搜索 | ✓ | ✓ |
+| 离线浏览 | ✓ | ✓ |
+| 文件同步 | ✓ | △ |
+| 多用户与全家共享 | ✓ | ✓ |
+| 多台 NAS 与多账号切换 | ✓ | ✓ |
+| 发起远程下载 | ✓ | ✓ |
+| 摄像头实时查看与回放 | ✓ | ✓ |
+| 远程访问 / P2P 直连 | △ | △ |
+
+**照片视频，打开就能看** 安卓拍的动态照片（Motion Photos）能在 iPhone 上播放，iPhone 拍的实况照片（Live Photos）也能在安卓上播放。看视频时可以调节倍速，FlashNAS 会针对不同设备做兼容处理，让播放更流畅。浏览文件夹时，一键就能把当前文件夹转成相册。
+
+**△ iPhone 备份与同步** iOS 决定何时在后台自动备份。文件同步在 App 退到后台时暂停，回到前台后恢复。安卓和 iPhone 都需要所选同步文件夹的读写权限。
+
+**△ Windows 文件共享** 如果 Windows 自带的文件共享占用了 445 端口，FlashNAS 的 SMB 无法使用，WebDAV 不受影响。
+
+**△ P2P** App 优先走局域网，再尝试已启用的 Tailcat。Tailcat 优先尝试 P2P 直连，无法直连时可能通过公共 DERP 服务器中继加密流量。如果仍连不上，App 会自动切换到你配置的其他线路。请保持 NAS 在线。管理员开启 P2P 后，在家中 Wi-Fi 下登录一次，或导入来源可信的完整连接码。IPv6 直连需两端网络互通。
+
+## 组件 · 来源 · 许可
+
+| 组件 | 来源 | 许可 |
+| --- | --- | --- |
+| FFmpeg + FFprobe · macOS | [FFmpeg 6.0 + x264](../../components/ffmpeg/6.0-macos-arm64/) | GPL-3.0-or-later |
+| FFmpeg + FFprobe · Windows | [Gyan 7.1 Essentials](../../components/ffmpeg/7.1-windows-x64/) | GPLv3 |
+| ExifTool 13.45 | [ExifTool](https://exiftool.org/) | Artistic / GPL |
+| ImageMagick · Windows | [ImageMagick 7.1.2-18 Q16-HDRI x64](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-18) | ImageMagick License |
+| `vcomp140.dll` · Windows | [Microsoft C/C++ OpenMP 14.50.35719.0](../../components/README.md#windows-image-processing) | Microsoft |
+| Syncthing 2.1.7 | [Syncthing](../../components/syncthing/2.1.7/) | MPL-2.0 |
+| Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
+| go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 个补丁](../../components/go2rtc/1.9.14.5/) | MIT |
+| Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
+
+Windows 使用 Gyan 编译的 FFmpeg 和 FFprobe 原版程序，我们没有修改或重新编译。源码包包含 FFmpeg 和配置，尚缺部分依赖源码和完整构建步骤。ImageMagick 的原版文件保持不变，由 FlashNAS 另加微软的 `vcomp140.dll`。该运行库适用微软的独立许可，原始安装来源与再分发授权尚未核实。
+
+Debian 的 Syncthing 使用上游原版二进制文件，由 FlashNAS 打包为 ZIP 按需下载，不通过 APT 安装。go2rtc 1.9.14.5 是我们在上游 1.9.14 基础上加入六个补丁后构建的版本。
 
 <a name="development"></a>
 <a name="license"></a>
@@ -15,6 +131,6 @@ FlashNAS 把家里的电脑变成 NAS。用 iPhone 或 Android 手机管理文�
 
 移动端源码采用 [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE) 许可，主机软件另行授权。
 
-[第三方软件与许可](../../THIRD-PARTY.md) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
+[第三方软件与许可](../../THIRD-PARTY.md) · [Android 5.0.7 · ZIP](../../versions/5.0.7/flashnas-mobile-5.0.7-source.zip) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
 
 [FlashNAS Mobile](https://github.com/flashnas-tech/flashnas-mobile) · [support@flashnas.tech](mailto:support@flashnas.tech)

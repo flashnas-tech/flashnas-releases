@@ -2,11 +2,123 @@
 
 FlashNAS convierte el ordenador de casa en un NAS. Desde tu iPhone o teléfono Android puedes gestionar archivos, explorar álbumes, reproducir música y vídeos, hacer copias de seguridad de fotos y vídeos y gestionar los recursos compartidos de red, la sincronización y las cámaras. Los archivos se guardan en la carpeta que elijas de tu ordenador.
 
-**[Última versión](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [Todas las versiones](https://github.com/flashnas-tech/flashnas-releases/releases) · [Sitio web oficial](https://flashnas.tech/es/) · [Videotutoriales](https://flashnas.tech/es/tutorials/)
+**[Última versión](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [Sitio web oficial](https://flashnas.tech/es/) · [Videotutoriales](https://flashnas.tech/es/tutorials/)
 
 <p align="center"><a href="https://flashnas.tech/es/#overview"><img src="https://flashnas.tech/media/overview-brand.webp" width="400" alt="FlashNAS — Small on purpose. Fast by design."></a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <strong>Español</strong> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.uk.md">Українська</a></p>
+
+## Descarga e instalación · 5.0.7
+
+| Dispositivo | Instalador | Descarga adicional | Descarga total | Descomprimido |
+| --- | ---: | ---: | ---: | ---: |
+| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+
+Mac y Windows descargan los componentes necesarios durante la instalación. El tamaño descomprimido solo incluye los archivos del programa. El espacio real varía. 1 MB = 1,000,000 B.
+
+**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+
+- **macOS** — Abre la imagen de disco y arrastra FlashNAS a Aplicaciones. La app está firmada y notarizada por Apple.
+- **Windows** — Verifica el SHA-256 antes de ejecutar el instalador sin firma.
+- **Android** — Abre el APK y toca Instalar.
+
+### Debian 13 · ARM64
+
+**En línea · solo el script**
+
+```sh
+sudo bash ./install-5.0.7-16.sh
+```
+
+**Local · ambos archivos en la misma carpeta**
+
+```sh
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+El script descarga el instalador si hace falta y lo verifica. Ambos métodos pueden usar APT. En una instalación nueva el servidor se ejecuta como root.
+
+**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+### Componentes necesarios
+
+| Componente | macOS | Windows | Debian |
+| --- | ---: | ---: | ---: |
+| Ejecutar aplicaciones · Hub | 18.99 MB | 19.04 MB | Descargas bajo demanda |
+| Procesamiento de vídeo · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
+| Metadatos de fotos · ExifTool | 8.98 MB | 10.90 MB | APT |
+| Conversión de imágenes | sips | ImageMagick · 12.29 MB | APT |
+| Licencia | 0.09 MB | 0.64 MB | Incluido |
+
+### Descargas bajo demanda
+
+| Función | Componente | macOS | Windows | Debian |
+| --- | --- | ---: | ---: | ---: |
+| Ejecutar aplicaciones | Hub | Incluido | Incluido | 22.89 MB |
+| Sincronización de archivos | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
+| Cámaras en directo | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
+| Grabación de cámaras | NVR | 40 KB | 40 KB | 40 KB |
+| Ejecución de descargas remotas | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
+| Acceso remoto / P2P directo | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+
+Los componentes compartidos se descargan una sola vez. Para grabar se necesitan Hub, go2rtc y NVR.
+
+## Funciones
+
+✓ Compatible · △ Con condiciones
+
+| Funciones del servidor NAS | Windows | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| Servidor NAS | ✓ | ✓ | ✓ |
+| Recepción de copias de fotos y vídeos | ✓ | ✓ | ✓ |
+| Almacenamiento de álbumes y archivos | ✓ | ✓ | ✓ |
+| Indexación de texto completo | ✓ | ✓ | ✓ |
+| Sincronización de archivos | ✓ | ✓ | ✓ |
+| Varios usuarios y uso compartido en familia | ✓ | ✓ | ✓ |
+| SMB / WebDAV | △ | ✓ | ✓ |
+| Ejecución de descargas remotas | ✓ | ✓ | ✓ |
+| Vídeo en directo y grabación | ✓ | ✓ | ✓ |
+| Acceso remoto / P2P directo | △ | △ | △ |
+
+| Funciones de la app | Android | iOS |
+| --- | :---: | :---: |
+| Copia automática de fotos y vídeos | ✓ | △ |
+| Gestión de álbumes | ✓ | ✓ |
+| Velocidad de reproducción y compatibilidad de vídeo | ✓ | ✓ |
+| Gestión de archivos | ✓ | ✓ |
+| Búsqueda de texto completo | ✓ | ✓ |
+| Consulta sin conexión | ✓ | ✓ |
+| Sincronización de archivos | ✓ | △ |
+| Varios usuarios y uso compartido en familia | ✓ | ✓ |
+| Varios NAS y cuentas | ✓ | ✓ |
+| Inicio de descargas en el NAS | ✓ | ✓ |
+| Vista en directo y reproducción de grabaciones | ✓ | ✓ |
+| Acceso remoto / P2P directo | △ | △ |
+
+**Tus fotos y vídeos, listos para ver** Reproduce las Motion Photos de Android en un iPhone y las Live Photos de iPhone en Android. Elige la velocidad de reproducción. FlashNAS adapta el vídeo al dispositivo para que se vea con mayor fluidez. Convierte la carpeta abierta en un álbum con un toque.
+
+**△ Copias y sincronización en iPhone** iOS decide cuándo se hacen las copias en segundo plano. La sincronización de archivos se pausa en segundo plano y se reanuda al abrir la app. En ambas plataformas, concede acceso de lectura y escritura a las carpetas que sincronices.
+
+**△ Uso compartido de archivos de Windows** Si Windows usa el puerto 445 para compartir archivos, el servicio SMB de FlashNAS no estará disponible. WebDAV seguirá funcionando.
+
+**△ P2P** La app prueba primero la red local y después Tailcat, si está activado. Tailcat da prioridad a la conexión P2P directa y puede retransmitir tráfico cifrado a través de un servidor DERP público. Si hace falta, la app cambia automáticamente a otras conexiones configuradas. Mantén el NAS en línea. Una vez que un administrador active P2P, inicia sesión una vez en la red wifi de casa o importa un código de conexión completo de confianza. Para IPv6 directo, ambas redes deben poder comunicarse.
+
+## Componente · Origen · Licencia
+
+| Componente | Origen | Licencia |
+| --- | --- | --- |
+| FFmpeg + FFprobe · macOS | [FFmpeg 6.0 + x264](../../components/ffmpeg/6.0-macos-arm64/) | GPL-3.0-or-later |
+| FFmpeg + FFprobe · Windows | [Gyan 7.1 Essentials](../../components/ffmpeg/7.1-windows-x64/) | GPLv3 |
+| ExifTool 13.45 | [ExifTool](https://exiftool.org/) | Artistic / GPL |
+| ImageMagick · Windows | [ImageMagick 7.1.2-18 Q16-HDRI x64](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-18) | ImageMagick License |
+| `vcomp140.dll` · Windows | [Microsoft C/C++ OpenMP 14.50.35719.0](../../components/README.md#windows-image-processing) | Microsoft |
+| Syncthing 2.1.7 | [Syncthing](../../components/syncthing/2.1.7/) | MPL-2.0 |
+| Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
+| go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 parches](../../components/go2rtc/1.9.14.5/) | MIT |
+| Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
 
 <a name="development"></a>
 <a name="license"></a>
@@ -15,6 +127,6 @@ FlashNAS convierte el ordenador de casa en un NAS. Desde tu iPhone o teléfono A
 
 El código fuente de la aplicación móvil se distribuye bajo la licencia [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE). El software del equipo anfitrión tiene una licencia independiente.
 
-[Software de terceros y licencias](../../THIRD-PARTY.md) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
+[Software de terceros y licencias](../../THIRD-PARTY.md) · [Android 5.0.7 · ZIP](../../versions/5.0.7/flashnas-mobile-5.0.7-source.zip) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
 
 [FlashNAS Mobile](https://github.com/flashnas-tech/flashnas-mobile) · [support@flashnas.tech](mailto:support@flashnas.tech)

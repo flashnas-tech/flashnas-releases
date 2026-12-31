@@ -2,11 +2,123 @@
 
 FlashNAS перетворює домашній комп’ютер на мережеве сховище NAS. З iPhone чи смартфона з Android можна керувати файлами, переглядати альбоми, слухати музику й дивитися відео, створювати резервні копії фото й відео та керувати спільними мережевими ресурсами, синхронізацією й камерами. Файли зберігаються у вибраній вами папці на комп’ютері.
 
-**[Останній випуск](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [Усі випуски](https://github.com/flashnas-tech/flashnas-releases/releases) · [Офіційний сайт](https://flashnas.tech/uk/) · [Відеоуроки](https://flashnas.tech/uk/tutorials/)
+**[Останній випуск](https://github.com/flashnas-tech/flashnas-releases/releases/latest)** · [Офіційний сайт](https://flashnas.tech/uk/) · [Відеоуроки](https://flashnas.tech/uk/tutorials/)
 
 <p align="center"><a href="https://flashnas.tech/uk/#overview"><img src="https://flashnas.tech/media/overview-brand.webp" width="400" alt="FlashNAS — Small on purpose. Fast by design."></a></p>
 
 <p align="center"><a href="../../README.md">English</a> · <a href="README.zh-Hans.md">简体中文</a> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.de.md">Deutsch</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pl.md">Polski</a> · <a href="README.sv.md">Svenska</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <strong>Українська</strong></p>
+
+## Завантаження й установлення · 5.0.7
+
+| Пристрій | Інсталятор | Додатково | Загалом | Після розпакування |
+| --- | ---: | ---: | ---: | ---: |
+| Mac · Apple silicon | [DMG · 32.38 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-macos-arm64.dmg) | 48.35 MB | **80.73 MB** | 209.84 MB |
+| Windows x64 | [EXE · 21.61 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-windows-x64.exe) | 105.27 MB | **126.88 MB** | 371.19 MB |
+| Debian 13 ARM64 | [SH · 42 KB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/install-5.0.7-16.sh) + [RUN · 31.07 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/FlashNAS-5.0.7-debian13-arm64.run) | APT | **31.11 MB** + APT | 77.10 MB + APT |
+| Android ARM64 | [APK · 29.50 MB](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/flashnas-5.0.7-android-arm64.apk) | — | **29.50 MB** | 71.28 MB |
+
+На Mac і Windows потрібні компоненти завантажуються під час установлення. Розмір після розпакування враховує лише файли програми. Фактичний обсяг на диску може відрізнятися. 1 MB = 1,000,000 B.
+
+**SHA-256** · [Windows / Debian](../../versions/5.0.7/SHA256SUMS) · [macOS / Android](../../versions/5.0.7/SHA256SUMS-macOS-Android)
+
+- **macOS** — Відкрийте образ диска й перетягніть FlashNAS до папки «Програми». Програму підписано й перевірено Apple.
+- **Windows** — Перед запуском непідписаного інсталятора перевірте SHA-256.
+- **Android** — Відкрийте APK й натисніть «Установити».
+
+### Debian 13 · ARM64
+
+**Онлайн · лише скрипт**
+
+```sh
+sudo bash ./install-5.0.7-16.sh
+```
+
+**Локально · обидва файли в одній папці**
+
+```sh
+sudo bash ./install-5.0.7-16.sh --local ./FlashNAS-5.0.7-debian13-arm64.run
+```
+
+Скрипт за потреби завантажує інсталятор і перевіряє його. Обидва способи можуть використовувати APT. Після нового встановлення сервер працює від імені root.
+
+**APT** · `ffmpeg` · `imagemagick` · `imagemagick-7.q16` · `libimage-exiftool-perl`
+
+### Обов’язкові компоненти
+
+| Компонент | macOS | Windows | Debian |
+| --- | ---: | ---: | ---: |
+| Запуск застосунків · Hub | 18.99 MB | 19.04 MB | Завантаження на вимогу |
+| Обробка відео · FFmpeg + FFprobe | 20.29 MB | 62.41 MB | APT |
+| Метадані фото · ExifTool | 8.98 MB | 10.90 MB | APT |
+| Перетворення зображень | sips | ImageMagick · 12.29 MB | APT |
+| Ліцензія | 0.09 MB | 0.64 MB | Включено |
+
+### Завантаження на вимогу
+
+| Функція | Компонент | macOS | Windows | Debian |
+| --- | --- | ---: | ---: | ---: |
+| Запуск застосунків | Hub | Включено | Включено | 22.89 MB |
+| Синхронізація файлів | Syncthing | 13.33 MB | 14.24 MB | 12.84 MB |
+| Перегляд камер наживо | go2rtc | 7.07 MB | 7.69 MB | 13.76 MB |
+| Запис із камер | NVR | 40 KB | 40 KB | 40 KB |
+| Виконання віддалених завантажень | Gopeed + Remote Downloader | 39.81 MB | 40.39 MB | 38.80 MB |
+| Віддалений доступ / пряме з’єднання P2P | Tailcat | 7.06 MB | 7.67 MB | 7.08 MB |
+
+Спільні компоненти завантажуються один раз. Для запису потрібні Hub, go2rtc і NVR.
+
+## Можливості
+
+✓ Підтримується · △ За певних умов
+
+| Можливості сервера NAS | Windows | macOS | Linux |
+| --- | :---: | :---: | :---: |
+| Сервер NAS | ✓ | ✓ | ✓ |
+| Приймання резервних копій фото й відео | ✓ | ✓ | ✓ |
+| Зберігання альбомів і файлів | ✓ | ✓ | ✓ |
+| Повнотекстове індексування | ✓ | ✓ | ✓ |
+| Синхронізація файлів | ✓ | ✓ | ✓ |
+| Кілька користувачів і сімейний доступ | ✓ | ✓ | ✓ |
+| SMB / WebDAV | △ | ✓ | ✓ |
+| Виконання віддалених завантажень | ✓ | ✓ | ✓ |
+| Відео з камер наживо та запис | ✓ | ✓ | ✓ |
+| Віддалений доступ / пряме з’єднання P2P | △ | △ | △ |
+
+| Можливості застосунку | Android | iOS |
+| --- | :---: | :---: |
+| Автоматичне резервне копіювання фото й відео | ✓ | △ |
+| Керування альбомами | ✓ | ✓ |
+| Швидкість відтворення й сумісність відео | ✓ | ✓ |
+| Керування файлами | ✓ | ✓ |
+| Повнотекстовий пошук | ✓ | ✓ |
+| Перегляд без мережі | ✓ | ✓ |
+| Синхронізація файлів | ✓ | △ |
+| Кілька користувачів і сімейний доступ | ✓ | ✓ |
+| Перемикання між NAS та обліковими записами | ✓ | ✓ |
+| Запуск завантажень на NAS | ✓ | ✓ |
+| Перегляд відео наживо та записів | ✓ | ✓ |
+| Віддалений доступ / пряме з’єднання P2P | △ | △ |
+
+**Фото й відео, які можна одразу переглянути** Переглядайте Motion Photos з Android на iPhone, а Live Photos з iPhone на Android. Вибирайте швидкість відтворення. FlashNAS адаптує відео до пристрою для плавнішого перегляду. Одним дотиком перетворіть відкриту папку на альбом.
+
+**△ Резервні копії та синхронізація на iPhone** iOS визначає час фонового резервного копіювання. У фоновому режимі синхронізація файлів призупиняється й відновлюється, коли ви знову відкриваєте застосунок. На обох платформах дозвольте читання й запис у вибраних папках.
+
+**△ Спільний доступ до файлів Windows** Якщо служба спільного доступу Windows використовує порт 445, SMB у FlashNAS недоступний. WebDAV і далі працює.
+
+**△ P2P** Застосунок спершу пробує локальну мережу, далі Tailcat, якщо його ввімкнено. Tailcat надає перевагу прямому з’єднанню P2P та може передавати зашифровані дані через загальнодоступний сервер DERP. За потреби застосунок автоматично перемикається на інші налаштовані маршрути. NAS має бути в мережі. Коли адміністратор увімкне P2P, один раз увійдіть через домашній Wi-Fi або імпортуйте повний код підключення з надійного джерела. Для прямого з’єднання IPv6 обидві мережі мають бути доступні одна одній.
+
+## Компонент · Джерело · Ліцензія
+
+| Компонент | Джерело | Ліцензія |
+| --- | --- | --- |
+| FFmpeg + FFprobe · macOS | [FFmpeg 6.0 + x264](../../components/ffmpeg/6.0-macos-arm64/) | GPL-3.0-or-later |
+| FFmpeg + FFprobe · Windows | [Gyan 7.1 Essentials](../../components/ffmpeg/7.1-windows-x64/) | GPLv3 |
+| ExifTool 13.45 | [ExifTool](https://exiftool.org/) | Artistic / GPL |
+| ImageMagick · Windows | [ImageMagick 7.1.2-18 Q16-HDRI x64](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-18) | ImageMagick License |
+| `vcomp140.dll` · Windows | [Microsoft C/C++ OpenMP 14.50.35719.0](../../components/README.md#windows-image-processing) | Microsoft |
+| Syncthing 2.1.7 | [Syncthing](../../components/syncthing/2.1.7/) | MPL-2.0 |
+| Gopeed 1.9.3 | [GopeedLab](../../components/gopeed/1.9.3/) | GPLv3 |
+| go2rtc 1.9.14.5 | [AlexxIT 1.9.14 + FlashNAS · 6 виправлень](../../components/go2rtc/1.9.14.5/) | MIT |
+| Tailcat | [Tailscale 0.8.0](https://github.com/tailscale/tailcat/releases/tag/v0.8.0) | BSD-3-Clause |
 
 <a name="development"></a>
 <a name="license"></a>
@@ -15,6 +127,6 @@ FlashNAS перетворює домашній комп’ютер на мере
 
 Вихідний код мобільного застосунку поширюється за ліцензією [AGPL-3.0-only](https://github.com/flashnas-tech/flashnas-mobile/blob/main/LICENSE). Для програмного забезпечення хоста діє окрема ліцензія.
 
-[Стороннє програмне забезпечення та ліцензії](../../THIRD-PARTY.md) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
+[Стороннє програмне забезпечення та ліцензії](../../THIRD-PARTY.md) · [Android 5.0.7 · ZIP](../../versions/5.0.7/flashnas-mobile-5.0.7-source.zip) · [Debian ARM64 (EN)](../../docs/debian-arm64.md)
 
 [FlashNAS Mobile](https://github.com/flashnas-tech/flashnas-mobile) · [support@flashnas.tech](mailto:support@flashnas.tech)

@@ -10,8 +10,20 @@
 | FFmpeg and FFprobe | Windows x64, Gyan 7.1 Essentials | [GPLv3 · source and configuration](ffmpeg/7.1-windows-x64/) |
 | [ExifTool](https://exiftool.org/) | macOS and Windows, 13.45 | [Perl terms](https://dev.perl.org/licenses/), Artistic License or GPL. Windows Perl runtime notices are in the license archive. |
 | [ImageMagick](https://imagemagick.org/) | Windows, 7.1.2-18-1 | [ImageMagick License](https://imagemagick.org/license/) and delegate notices |
+| Microsoft C/C++ OpenMP Runtime | Windows x64, 14.50.35719.0 | [Microsoft runtime](https://learn.microsoft.com/en-us/cpp/parallel/openmp/reference/openmp-library-reference) · separate Microsoft terms |
 
 Debian 13 (Trixie) ARM64 uses system packages for these tools. See [installation and system changes](../docs/debian-arm64.md). macOS also uses the system utility `sips`.
+
+### Windows image processing
+
+FlashNAS packages the [ImageMagick 7.1.2-18 portable Q16-HDRI x64 release](https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-18) as revision `7.1.2-18-1`. All 13 upstream files match byte for byte. FlashNAS adds its package manifest and `vcomp140.dll`, which `magick.exe` loads for parallel processing.
+
+The DLL identifies Microsoft Corporation as its publisher. It is separate from the ImageMagick distribution and license. Its original installer and the applicable redistribution grant have not been independently confirmed. See [Microsoft’s redistribution guidance](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files).
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `vcomp140.dll` | 213,064 | `31af29c03643f8396a6f26bcd601c6369d26493d7d78b714827ab2801bd284c7` |
+| `imagemagick-7.1.2-18-1-windows-x64.zip` | 12,291,740 | `a4d236fae223f92b0222aa6fb3769c4abb90dd92aad37b54bdf58fa74790f0c1` |
 
 ## On-demand host components
 

@@ -8,7 +8,7 @@ These instructions cover a fresh installation of [FlashNAS 5.0.7](https://github
 - Allow more than 2 GiB free on the filesystem holding `/var/lib` and more than 31,070,311 bytes for staging under `/var/tmp`. Allow additional space for your programs and data.
 - Have Bash, administrator access, Python 3 with its standard library and the system tools below available. Online verification also requires `/usr/bin/openssl` and a working HTTPS trust store.
 - The script runs with root privileges. **A fresh setup that creates a new system folder runs FlashNAS Server as root.** Use a trusted network and review the service and firewall changes below.
-- Check the [published SHA-256 values](https://github.com/flashnas-tech/flashnas-releases/releases/download/v5.0.7/SHA256SUMS) for the files you download before running the script.
+- Check the [published SHA-256 values](../versions/5.0.7/SHA256SUMS) for the files you download before running the script.
 
 ### Tools to provide on a minimal system
 

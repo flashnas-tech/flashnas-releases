@@ -30,6 +30,8 @@ Quando il server è pronto, sulla stessa rete domestica scansiona con l’app il
 
 ### Edge ha bloccato il download o Windows ha mostrato un avviso?
 
+![Edge ha bloccato il download o Windows ha mostrato un avviso?](../windows-install-5.0.7.png)
+
 1. Il programma di installazione non è firmato. In Edge premi Ctrl+J e leggi l’avviso relativo al file. Solo se l’avviso segnala un download poco comune e il file proviene da questa versione, scegli Altre opzioni → Mantieni → Mostra altro → Mantieni comunque. Lascia SmartScreen attivo.
 2. Apri PowerShell nella cartella del download ed esegui questa verifica. Fermati se il risultato è diverso da `True`, se viene segnalata una minaccia o se l’amministratore blocca il file.
 

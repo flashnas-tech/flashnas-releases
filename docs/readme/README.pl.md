@@ -30,6 +30,8 @@ Po uruchomieniu serwera w tej samej sieci domowej zeskanuj w aplikacji kod QR po
 
 ### Edge zablokował pobieranie lub Windows wyświetlił ostrzeżenie?
 
+![Edge zablokował pobieranie lub Windows wyświetlił ostrzeżenie?](../windows-install-5.0.7.png)
+
 1. Ten instalator nie ma podpisu cyfrowego. W Edge naciśnij Ctrl+J i przeczytaj ostrzeżenie dotyczące pliku. Tylko jeśli plik pochodzi z tego wydania, a ostrzeżenie dotyczy wyłącznie rzadkiego pobierania, wybierz Więcej opcji → Zachowaj → Pokaż więcej → Zachowaj mimo to. Pozostaw filtr SmartScreen włączony.
 2. Otwórz PowerShell w folderze pobierania i uruchom tę weryfikację. Przerwij, jeśli wynik jest inny niż `True`, zgłoszono zagrożenie lub administrator blokuje plik.
 

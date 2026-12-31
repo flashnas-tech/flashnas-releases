@@ -26,6 +26,8 @@ Start the server and wait for it to be ready. On the same home network, use the 
 
 ### Edge blocked the download or Windows showed a warning?
 
+![Edge blocked the download or Windows showed a warning?](../../docs/windows-install-5.0.7.png)
+
 1. This installer is unsigned. In Edge, press Ctrl+J to review the warning. Only if Edge says this official file is uncommon, choose More options → Keep → Show more → Keep anyway. Leave SmartScreen on.
 2. Open PowerShell in the download folder. Run this check. Stop if the result is not `True`, a threat is reported, or your administrator blocks the file.
 

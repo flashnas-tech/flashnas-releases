@@ -30,6 +30,8 @@ Con el servidor en marcha, conecta el móvil a la misma red doméstica y escanea
 
 ### ¿Edge bloqueó la descarga o Windows mostró una advertencia?
 
+![¿Edge bloqueó la descarga o Windows mostró una advertencia?](../windows-install-5.0.7.png)
+
 1. Este instalador no está firmado. En Edge, pulsa Ctrl+J y lee la advertencia sobre este archivo. Solo si la advertencia indica que la descarga es poco habitual y el archivo procede de esta versión, selecciona Más opciones → Conservar → Mostrar más → Conservar de todos modos. Mantén SmartScreen activado.
 2. Abre PowerShell en la carpeta de la descarga y ejecuta esta comprobación. Detente si el resultado es distinto de `True`, se detecta una amenaza o el administrador bloquea el archivo.
 

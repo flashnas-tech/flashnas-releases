@@ -30,6 +30,8 @@ FlashNAS 把家裡的電腦變成 NAS。你可以用 iPhone 或 Android 手機�
 
 ### Microsoft Edge 無法下載，或 Windows 顯示警告？
 
+![Microsoft Edge 無法下載，或 Windows 顯示警告？](../windows-install-5.0.7.png)
+
 1. 此安裝程式尚未簽署。在 Edge 按 Ctrl+J 檢視下載記錄。僅當提示此處的官方檔案不常下載時，選取「其他選項 → 保留 → 顯示更多 → 仍要保留」。請保持 SmartScreen 開啟。
 2. 在下載資料夾開啟 PowerShell 並執行以下命令。若結果不是 `True`、偵測到威脅或系統管理員禁止執行，請停止安裝。
 

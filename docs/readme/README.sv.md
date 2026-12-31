@@ -30,6 +30,8 @@ När servern är klar skannar du QR-koden för anslutning, inte för nedladdning
 
 ### Har Edge blockerat nedladdningen eller visar Windows en varning?
 
+![Har Edge blockerat nedladdningen eller visar Windows en varning?](../windows-install-5.0.7.png)
+
 1. Installationsprogrammet är osignerat. Tryck på Ctrl+J i Edge och läs varningen för filen. Välj Fler alternativ → Behåll → Visa mer → Behåll ändå endast om varningen gäller en ovanlig nedladdning och filen kommer från den här utgåvan. Låt SmartScreen vara aktiverat.
 2. Öppna PowerShell i nedladdningsmappen och kör den här kontrollen. Avbryt om resultatet inte är `True`, om ett hot rapporteras eller om administratören blockerar filen.
 

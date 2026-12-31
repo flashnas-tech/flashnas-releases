@@ -30,6 +30,8 @@ Sunucu hazır olduğunda aynı ev ağında uygulamayla indirme kodunu değil, ba
 
 ### Edge indirmeyi engelledi mi veya Windows bir uyarı mı gösterdi?
 
+![Edge indirmeyi engelledi mi veya Windows bir uyarı mı gösterdi?](../windows-install-5.0.7.png)
+
 1. Bu yükleyici dijital olarak imzalanmamıştır. Edge’de Ctrl+J tuşlarına basıp dosyayla ilgili uyarıyı okuyun. Yalnızca dosyayı bu sürümden indirdiyseniz ve tek uyarı dosyanın sık indirilmediğiyle ilgiliyse Diğer seçenekler → Sakla → Daha fazla göster → Yine de sakla yolunu izleyin. SmartScreen açık kalsın.
 2. İndirme klasöründe PowerShell’i açın ve bu denetimi çalıştırın. Sonuç `True` değilse, bir tehdit bildirilirse veya yöneticiniz dosyayı engelliyorsa durun.
 

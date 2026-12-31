@@ -30,6 +30,8 @@ Sobald der Server läuft, im selben Heimnetz mit der App den Verbindungs-QR-Code
 
 ### Hat Edge den Download blockiert oder zeigt Windows eine Warnung an?
 
+![Hat Edge den Download blockiert oder zeigt Windows eine Warnung an?](../windows-install-5.0.7.png)
+
 1. Dieses Installationsprogramm ist nicht signiert. Drücke in Edge Strg+J und prüfe die Warnung für diese Datei. Wähle nur bei einer Warnung wegen eines ungewöhnlichen Downloads aus dieser Veröffentlichung Weitere Optionen → Beibehalten → Mehr anzeigen → Trotzdem beibehalten. Lass SmartScreen aktiviert.
 2. Öffne PowerShell im Downloadordner und führe diese Prüfung aus. Brich ab, wenn das Ergebnis nicht `True` ist, eine Bedrohung gemeldet wird oder dein Administrator die Datei blockiert.
 

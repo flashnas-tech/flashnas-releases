@@ -30,6 +30,8 @@ Scan zodra de server klaar is via de app op hetzelfde thuisnetwerk de QR-code vo
 
 ### Heeft Edge de download geblokkeerd of toont Windows een waarschuwing?
 
+![Heeft Edge de download geblokkeerd of toont Windows een waarschuwing?](../windows-install-5.0.7.png)
+
 1. Dit installatieprogramma is niet ondertekend. Druk in Edge op Ctrl+J en lees de waarschuwing voor dit bestand. Kies alleen als de waarschuwing een ongebruikelijke download betreft en het bestand uit deze release komt Meer opties → Behouden → Meer weergeven → Toch behouden. Laat SmartScreen ingeschakeld.
 2. Open PowerShell in de downloadmap en voer deze controle uit. Stop als het resultaat afwijkt van `True`, er een bedreiging wordt gemeld of je beheerder het bestand blokkeert.
 

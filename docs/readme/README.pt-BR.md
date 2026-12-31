@@ -30,6 +30,8 @@ Com o servidor pronto, use o app na mesma rede doméstica para ler o QR de conex
 
 ### O Edge bloqueou o download ou o Windows exibiu um aviso?
 
+![O Edge bloqueou o download ou o Windows exibiu um aviso?](../windows-install-5.0.7.png)
+
 1. Este instalador não tem assinatura digital. No Edge, pressione Ctrl+J e leia o aviso sobre o arquivo. Somente se o aviso indicar que o download é incomum e o arquivo for desta versão, selecione Mais opções → Manter → Mostrar mais → Manter mesmo assim. Mantenha o SmartScreen ativado.
 2. Abra o PowerShell na pasta do download e execute esta verificação. Pare se o resultado for diferente de `True`, se uma ameaça for detectada ou se o administrador bloquear o arquivo.
 

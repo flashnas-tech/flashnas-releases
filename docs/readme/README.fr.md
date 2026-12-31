@@ -30,6 +30,8 @@ Une fois le serveur prêt, sur le même réseau domestique, scannez avec l’app
 
 ### Edge a bloqué le téléchargement ou Windows affiche un avertissement ?
 
+![Edge a bloqué le téléchargement ou Windows affiche un avertissement ?](../windows-install-5.0.7.png)
+
 1. Ce programme d’installation n’est pas signé. Dans Edge, appuyez sur Ctrl+J et lisez l’avertissement concernant ce fichier. Uniquement si l’avertissement signale un téléchargement inhabituel et que le fichier provient de cette version, choisissez Plus d’options → Conserver → Afficher plus → Conserver quand même. Laissez SmartScreen activé.
 2. Ouvrez PowerShell dans le dossier de téléchargement et lancez cette vérification. Arrêtez-vous si le résultat diffère de `True`, si une menace est signalée ou si votre administrateur bloque le fichier.
 
